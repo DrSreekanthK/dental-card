@@ -180,6 +180,15 @@
       width: 100%; max-width: 440px; background: #0b1f17; color: #f8fafc;
       border: 1px solid rgba(255,255,255,0.22); border-radius: 18px; padding: 18px;
     }
+    .media-slot {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 10px; margin-top: 8px;
+    }
+    .media-preview {
+      width: 100%; max-height: 150px; object-fit: contain;
+      border-radius: 10px; background: rgba(255,255,255,0.06);
+      display: block; margin-top: 8px;
+    }
     .list-row {
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
       border-radius: 12px; padding: 10px; margin-top: 8px;
@@ -363,9 +372,12 @@
         </div>
 
         <div class="tab-panel" id="epanel-media">
+          <div class="empty" style="margin-bottom:6px;">Browser file pickers always show blank after selection—your saved images stay in the slots below until you tap Remove.</div>
           <div class="grid-2">
-            <div>
-              <label>Clinic Logo</label><input type="file" id="file-logo" accept="image/*" />
+            <div class="media-slot">
+              <div class="topbar"><strong>Clinic Logo</strong><button class="btn btn-sm btn-danger" id="btn-remove-logo" type="button">Remove</button></div>
+              <img id="edit-logo-preview" class="media-preview" alt="Saved Clinic Logo" />
+              <label>Replace Logo</label><input type="file" id="file-logo" accept="image/*" />
               <label>Logo Shape</label>
               <select id="inp-logo-shape">
                 <option value="shape-squircle">Squircle</option>
@@ -378,8 +390,10 @@
                 <option value="shape-square">Square</option>
               </select>
             </div>
-            <div>
-              <label>Doctor Photo</label><input type="file" id="file-photo" accept="image/*" />
+            <div class="media-slot">
+              <div class="topbar"><strong>Doctor Photo</strong><button class="btn btn-sm btn-danger" id="btn-remove-photo" type="button">Remove</button></div>
+              <img id="edit-photo-preview" class="media-preview" alt="Saved Doctor Photo" />
+              <label>Replace Photo</label><input type="file" id="file-photo" accept="image/*" />
               <label>Doctor Photo Shape</label>
               <select id="inp-photo-shape">
                 <option value="shape-squircle">Squircle</option>
@@ -393,14 +407,27 @@
               </select>
             </div>
           </div>
-          <label>Rich Preview / WhatsApp Share Image</label>
-          <input type="file" id="file-og" accept="image/*" />
-          <label>Add Gallery Photos</label>
-          <input type="file" id="file-gallery" accept="image/*" multiple />
-          <div id="edit-gallery-list" class="grid-2" style="margin-top:8px;"></div>
-          <label>Add Certificates &amp; Awards</label>
-          <input type="file" id="file-certs" accept="image/*" multiple />
-          <div id="edit-certs-list" class="grid-2" style="margin-top:8px;"></div>
+
+          <div class="media-slot">
+            <div class="topbar"><strong>Rich Preview / WhatsApp Share Image</strong><button class="btn btn-sm btn-danger" id="btn-remove-og" type="button">Remove</button></div>
+            <img id="edit-og-preview" class="media-preview" alt="Saved Rich Preview" />
+            <label>Replace Rich Preview Image</label>
+            <input type="file" id="file-og" accept="image/*" />
+          </div>
+
+          <div class="media-slot">
+            <div class="topbar"><strong>Gallery Photos</strong><span class="pill" id="count-gallery">0 saved</span></div>
+            <label>Add Gallery Photos</label>
+            <input type="file" id="file-gallery" accept="image/*" multiple />
+            <div id="edit-gallery-list" class="grid-2" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="media-slot">
+            <div class="topbar"><strong>Certificates &amp; Awards</strong><span class="pill" id="count-certs">0 saved</span></div>
+            <label>Add Certificates &amp; Awards</label>
+            <input type="file" id="file-certs" accept="image/*" multiple />
+            <div id="edit-certs-list" class="grid-2" style="margin-top:8px;"></div>
+          </div>
         </div>
 
         <div class="tab-panel" id="epanel-locations">
@@ -735,13 +762,22 @@
     };
 
     const renderEditorLists = () => {
+      const logoSrc = state.logoUrl || "/icon.png?v=4";
+      const photoSrc = state.photoUrl || "/icon.png?v=4";
+      const ogSrc = state.ogImageData || state.photoUrl || "/icon.png?v=4";
+      document.getElementById("edit-logo-preview").src = logoSrc;
+      document.getElementById("edit-photo-preview").src = photoSrc;
+      document.getElementById("edit-og-preview").src = ogSrc;
+      document.getElementById("count-gallery").textContent = `${(state.gallery || []).length} saved`;
+      document.getElementById("count-certs").textContent = `${(state.certificates || []).length} saved`;
+
       const gEl = document.getElementById("edit-gallery-list");
       gEl.innerHTML = "";
       (state.gallery || []).forEach((src, i) => {
         const w = document.createElement("div");
         w.className = "thumb-wrap";
         w.innerHTML = `<img src="${src}" class="thumb" /><button type="button" class="btn btn-sm btn-danger" style="position:absolute;top:6px;right:6px;">Remove</button>`;
-        w.querySelector("button").addEventListener("click", () => { state.gallery.splice(i, 1); saveDraft(activeCardId, state); renderEditorLists(); render(); });
+        w.querySelector("button").addEventListener("click", () => { state.gallery.splice(i, 1); dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render(); });
         gEl.appendChild(w);
       });
       const cEl = document.getElementById("edit-certs-list");
@@ -750,7 +786,7 @@
         const w = document.createElement("div");
         w.className = "thumb-wrap";
         w.innerHTML = `<img src="${src}" class="thumb" /><button type="button" class="btn btn-sm btn-danger" style="position:absolute;top:6px;right:6px;">Remove</button>`;
-        w.querySelector("button").addEventListener("click", () => { state.certificates.splice(i, 1); saveDraft(activeCardId, state); renderEditorLists(); render(); });
+        w.querySelector("button").addEventListener("click", () => { state.certificates.splice(i, 1); dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render(); });
         cEl.appendChild(w);
       });
       const lEl = document.getElementById("edit-locations-list");
@@ -997,20 +1033,35 @@
       } catch (err) { setStatus(`Invalid JSON: ${err.message}`); }
     });
 
+    document.getElementById("btn-remove-logo").addEventListener("click", () => {
+      state.logoUrl = "/icon.png?v=4";
+      dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
+      setStatus("Logo reset to default icon in draft. Tap Save & Sync to Cloud.");
+    });
+    document.getElementById("btn-remove-photo").addEventListener("click", () => {
+      state.photoUrl = "/icon.png?v=4";
+      dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
+      setStatus("Photo reset to default icon in draft. Tap Save & Sync to Cloud.");
+    });
+    document.getElementById("btn-remove-og").addEventListener("click", () => {
+      state.ogImageData = "";
+      dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
+      setStatus("Rich preview override removed in draft. Tap Save & Sync to Cloud.");
+    });
     document.getElementById("file-logo").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       state.logoUrl = await compressImage(f, 512, 0.78);
-      dirtyLocal = true; saveDraft(activeCardId, state); render();
+      dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
     });
     document.getElementById("file-photo").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       state.photoUrl = await compressImage(f, 760, 0.72);
-      dirtyLocal = true; saveDraft(activeCardId, state); render();
+      dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
     });
     document.getElementById("file-og").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       state.ogImageData = await compressImage(f, 1200, 0.72);
-      dirtyLocal = true; saveDraft(activeCardId, state); render();
+      dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
     });
     document.getElementById("file-gallery").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
