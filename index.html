@@ -12,16 +12,17 @@
   <!-- Rich Link Preview (WhatsApp, LinkedIn, Facebook, X) -->
   <meta property="og:title" content="Dr. S. K. Sreekanth Dental Clinic" />
   <meta property="og:description" content="Multidisciplinary & Cosmetic Dentistry • Practicing Since 1995 • Chennai" />
-  <meta property="og:image" content="https://doctorsreek.vercel.app/icon.png?v=3" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
+  <meta property="og:image" content="https://doctorsreek.vercel.app/og-image.png" />
+  <meta property="og:image:secure_url" content="https://doctorsreek.vercel.app/og-image.png" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://doctorsreek.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dr. S. K. Sreekanth Dental Clinic" />
   <meta name="twitter:description" content="Multidisciplinary & Cosmetic Dentistry • Practicing Since 1995 • Chennai" />
-  <meta name="twitter:image" content="https://doctorsreek.vercel.app/icon.png?v=3" />
+  <meta name="twitter:image" content="https://doctorsreek.vercel.app/og-image.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts including Multi-Language Support (English, Tamil, Hindi, Telugu, Malayalam) -->
@@ -42,7 +43,9 @@
       --accent: #d4af37;
       --accent-soft: rgba(212,175,55,0.14);
       --text: #f8fafc;
+      --heading-color: #f8fafc;
       --muted: #94a3b8;
+      --bg-image: none;
       --font-heading: 'Playfair Display', Georgia, serif;
       --font-body: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', system-ui, sans-serif;
       --font-scale: 1;
@@ -53,15 +56,13 @@
     body {
       margin: 0;
       font-family: var(--font-body);
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-image);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
     }
-    .font-serif-display { font-family: var(--font-heading); }
-
-    /* 28 Photo & Logo Shapes */
-    .shape-none { border-radius: 0; }
-    .shape-rounded { border-radius: 16px; }
+    .font-serif-display { font-family: var(--font-heading); color: var(--heading-color); }
     .shape-circle { border-radius: 9999px; }
     .shape-square { border-radius: 6px; }
     .shape-arch { border-radius: 9999px 9999px 18px 18px; }
@@ -186,14 +187,27 @@
     ];
 
     const THEMES = {
-      obsidian: { name: "Obsidian Gold", bg: "#0b0f19", card: "#121826", card2: "#171f31", accent: "#d4af37", text: "#f8fafc", muted: "#94a3b8", border: "rgba(212,175,55,0.25)" },
-      emerald:  { name: "Royal Emerald", bg: "#061914", card: "#0d2922", card2: "#12382e", accent: "#34d399", text: "#ecfdf5", muted: "#86efac", border: "rgba(52,211,153,0.25)" },
-      sapphire: { name: "Midnight Sapphire", bg: "#061124", card: "#0c1e3d", card2: "#122b54", accent: "#60a5fa", text: "#eff6ff", muted: "#93c5fd", border: "rgba(96,165,250,0.25)" },
-      crimson:  { name: "Ruby Crimson", bg: "#1a080d", card: "#2a0e16", card2: "#38141f", accent: "#fb7185", text: "#fff1f2", muted: "#fda4af", border: "rgba(251,113,133,0.25)" },
-      ivory:    { name: "Pearl Ivory (Light)", bg: "#f8f6f1", card: "#ffffff", card2: "#f1ede4", accent: "#b48a28", text: "#1e293b", muted: "#64748b", border: "rgba(180,138,40,0.28)" },
-      amethyst: { name: "Amethyst Luxe", bg: "#12091c", card: "#1e1030", card2: "#2a1742", accent: "#c084fc", text: "#faf5ff", muted: "#d8b4fe", border: "rgba(192,132,252,0.25)" },
-      teal:     { name: "Teal Medical", bg: "#061a1d", card: "#0b292e", card2: "#103a40", accent: "#2dd4bf", text: "#f0fdfa", muted: "#99f6e4", border: "rgba(45,212,191,0.25)" },
-      rose:     { name: "Rose Bronze", bg: "#1a1110", card: "#281b19", card2: "#362522", accent: "#e8a598", text: "#fdf2f0", muted: "#d4b5af", border: "rgba(232,165,152,0.25)" }
+      obsidian: { name: "Obsidian Gold", bg: "#0b0f19", card: "#121826", card2: "#171f31", accent: "#d4af37", text: "#f8fafc", muted: "#94a3b8", border: "rgba(212,175,55,0.25)", bgImg: "none" },
+      emerald:  { name: "Royal Emerald", bg: "#061914", card: "#0d2922", card2: "#12382e", accent: "#34d399", text: "#ecfdf5", muted: "#86efac", border: "rgba(52,211,153,0.25)", bgImg: "none" },
+      sapphire: { name: "Midnight Sapphire", bg: "#061124", card: "#0c1e3d", card2: "#122b54", accent: "#60a5fa", text: "#eff6ff", muted: "#93c5fd", border: "rgba(96,165,250,0.25)", bgImg: "none" },
+      crimson:  { name: "Ruby Crimson", bg: "#1a080d", card: "#2a0e16", card2: "#38141f", accent: "#fb7185", text: "#fff1f2", muted: "#fda4af", border: "rgba(251,113,133,0.25)", bgImg: "none" },
+      ivory:    { name: "Pearl Ivory (Bright)", bg: "#f8f6f1", card: "#ffffff", card2: "#f1ede4", accent: "#b48a28", text: "#1e293b", muted: "#64748b", border: "rgba(180,138,40,0.28)", bgImg: "none" },
+      amethyst: { name: "Amethyst Luxe", bg: "#12091c", card: "#1e1030", card2: "#2a1742", accent: "#c084fc", text: "#faf5ff", muted: "#d8b4fe", border: "rgba(192,132,252,0.25)", bgImg: "none" },
+      teal:     { name: "Teal Medical", bg: "#061a1d", card: "#0b292e", card2: "#103a40", accent: "#2dd4bf", text: "#f0fdfa", muted: "#99f6e4", border: "rgba(45,212,191,0.25)", bgImg: "none" },
+      rose:     { name: "Rose Bronze", bg: "#1a1110", card: "#281b19", card2: "#362522", accent: "#e8a598", text: "#fdf2f0", muted: "#d4b5af", border: "rgba(232,165,152,0.25)", bgImg: "none" },
+      // Bright, Nature & Graphic Themes
+      ocean:    { name: "🌊 Ocean Breeze", bg: "#e0f2fe", card: "rgba(255,255,255,0.92)", card2: "#bae6fd", accent: "#0284c7", text: "#0c4a6e", muted: "#0369a1", border: "rgba(2,132,199,0.28)", bgImg: "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%)" },
+      tropical: { name: "🌿 Tropical Mint", bg: "#ecfdf5", card: "rgba(255,255,255,0.93)", card2: "#d1fae5", accent: "#059669", text: "#064e3b", muted: "#047857", border: "rgba(5,150,105,0.25)", bgImg: "linear-gradient(160deg, #ecfdf5 0%, #a7f3d0 100%)" },
+      sunset:   { name: "🌅 Sunset Coral", bg: "#fff1f2", card: "rgba(255,255,255,0.93)", card2: "#ffe4e6", accent: "#e11d48", text: "#4c0519", muted: "#9f1239", border: "rgba(225,29,72,0.22)", bgImg: "linear-gradient(145deg, #fef3c7 0%, #fecdd3 55%, #fda4af 100%)" },
+      lavender: { name: "💐 Lavender Mist", bg: "#f5f3ff", card: "rgba(255,255,255,0.94)", card2: "#ede9fe", accent: "#7c3aed", text: "#2e1065", muted: "#5b21b6", border: "rgba(124,58,237,0.22)", bgImg: "linear-gradient(145deg, #f5f3ff 0%, #ddd6fe 100%)" },
+      forest:   { name: "🌲 Forest Canopy", bg: "#0f261c", card: "rgba(19,46,34,0.92)", card2: "#1b3f2f", accent: "#86efac", text: "#f0fdf4", muted: "#bbf7d0", border: "rgba(134,239,172,0.28)", bgImg: "radial-gradient(circle at top right, #1e4d37 0%, #0f261c 65%)" },
+      blossom:  { name: "🌸 Cherry Blossom", bg: "#fdf2f8", card: "rgba(255,255,255,0.95)", card2: "#fce7f3", accent: "#db2777", text: "#500724", muted: "#9d174d", border: "rgba(219,39,119,0.22)", bgImg: "linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 100%)" },
+      solar:    { name: "☀️ Solar Gold (Bright)", bg: "#fefce8", card: "rgba(255,255,255,0.95)", card2: "#fef9c3", accent: "#ca8a04", text: "#422006", muted: "#854d0e", border: "rgba(202,138,4,0.28)", bgImg: "linear-gradient(135deg, #fefce8 0%, #fef08a 100%)" },
+      arctic:   { name: "❄️ Arctic Sky", bg: "#f8fafc", card: "#ffffff", card2: "#e2e8f0", accent: "#0ea5e9", text: "#0f172a", muted: "#475569", border: "rgba(14,165,233,0.25)", bgImg: "linear-gradient(180deg, #f8fafc 0%, #e0f2fe 100%)" },
+      sage:     { name: "🍃 Botanical Sage", bg: "#f2f5f0", card: "#ffffff", card2: "#e3e8df", accent: "#4d7c0f", text: "#1a2e05", muted: "#3f6212", border: "rgba(77,124,15,0.25)", bgImg: "radial-gradient(circle at bottom left, #d9f99d 0%, #f2f5f0 60%)" },
+      citrus:   { name: "🍊 Citrus Burst", bg: "#fff7ed", card: "rgba(255,255,255,0.95)", card2: "#ffedd5", accent: "#ea580c", text: "#431407", muted: "#9a3412", border: "rgba(234,88,12,0.22)", bgImg: "linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)" },
+      aurora:   { name: "🌌 Aurora Graphic", bg: "#0f172a", card: "rgba(15,23,42,0.82)", card2: "rgba(30,41,59,0.9)", accent: "#38bdf8", text: "#f8fafc", muted: "#94a3b8", border: "rgba(56,189,248,0.3)", bgImg: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #064e3b 100%)" },
+      marble:   { name: "🤍 Pure Marble White", bg: "#ffffff", card: "#f8fafc", card2: "#f1f5f9", accent: "#334155", text: "#0f172a", muted: "#64748b", border: "rgba(51,65,85,0.18)", bgImg: "radial-gradient(circle at 20% 20%, #f1f5f9 0%, #ffffff 60%)" }
     };
 
     const HEADING_FONTS = [
@@ -274,6 +288,8 @@
       fontScale: 1,
       customTextColor: "",
       customAccentColor: "",
+      customHeadingColor: "",
+      customMutedColor: "",
       adminPin: "2908",
       vis: {
         about: true,
@@ -325,12 +341,14 @@
       const t = THEMES[state.theme] || THEMES.obsidian;
       const root = document.documentElement;
       root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--bg-image", t.bgImg || "none");
       root.style.setProperty("--card", t.card);
       root.style.setProperty("--card-2", t.card2);
       root.style.setProperty("--border", t.border);
       root.style.setProperty("--accent", state.customAccentColor || t.accent);
       root.style.setProperty("--text", state.customTextColor || t.text);
-      root.style.setProperty("--muted", t.muted);
+      root.style.setProperty("--heading-color", state.customHeadingColor || state.customTextColor || t.text);
+      root.style.setProperty("--muted", state.customMutedColor || t.muted);
       root.style.setProperty("--font-heading", state.headingFont || "'Playfair Display', Georgia, serif");
       root.style.setProperty("--font-body", state.bodyFont || "'Inter', sans-serif");
       root.style.setProperty("--font-scale", String(state.fontScale || 1));
@@ -370,7 +388,7 @@
     }
 
     function shareCard() {
-      const publicUrl = window.location.origin + window.location.pathname;
+      const publicUrl = window.location.origin + window.location.pathname + "?v=" + Date.now().toString(36);
       if (navigator.share) {
         navigator.share({ title: state.clinicName, text: state.name + " – " + state.designation, url: publicUrl }).catch(() => {});
       } else {
@@ -454,7 +472,8 @@
     }
 
     // Auto-compress & auto-fit any uploaded image (always stays under Firebase's 1 MB limit)
-    function readImage(file, cb, maxDim = 900, quality = 0.78) {
+    // ALWAYS compresses uploaded images to lightweight JPEG (under ~120 KB) so Firebase NEVER rejects them
+    function readImage(file, cb, maxDim = 640, quality = 0.72) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
@@ -474,11 +493,10 @@
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-          const isPng = file.type === "image/png";
-          const compressed = isPng
-            ? canvas.toDataURL("image/png")
-            : canvas.toDataURL("image/jpeg", quality);
+          const compressed = canvas.toDataURL("image/jpeg", quality);
           cb(compressed);
         };
         img.onerror = () => cb(e.target.result);
@@ -796,12 +814,10 @@
             </select>
           </div>
           <div class="space-y-2 pt-2 border-t border-slate-800">
-            <label class="font-bold text-amber-300">Clinic Logo</label>
-            <input type="file" accept="image/*" class="c-input" onchange="readImage(this.files[0], d=>{state.logoUrl=d; render(); toast('Logo loaded!');}, 400)">
-            <label class="text-slate-400">Logo Shape</label>
-            <select class="c-input" onchange="state.logoShape=this.value; render();">
-              ${SHAPES.map(s => `<option value="${s}" ${state.logoShape===s?"selected":""}>${s}</option>`).join("")}
-            </select>
+            <label class="font-bold text-amber-300">Rich Preview / WhatsApp Share Image</label>
+            <p class="text-[10px] text-slate-400">Shown when you share your link on WhatsApp/Telegram</p>
+            <input type="file" accept="image/*" class="c-input" onchange="readImage(this.files[0], d=>{state.ogImageData=d; renderEditor(); toast('Preview image set! Tap Save & Sync');}, 600, 0.72)">
+            ${state.ogImageData ? `<div class="flex items-center gap-2"><img src="${escapeHtml(state.ogImageData)}" class="w-16 h-16 object-cover rounded-lg border border-slate-700" /><button onclick="state.ogImageData=''; renderEditor();" class="text-rose-400 text-[11px]">Remove</button></div>` : ""}
           </div>
           <div class="space-y-2 pt-2 border-t border-slate-800">
             <label class="font-bold text-amber-300">Before / After Images</label>
@@ -856,23 +872,23 @@
           </div>
           <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
             <div>
-              <label class="text-slate-400">Custom Text Color</label>
+              <label class="text-slate-400">Heading / Name Color</label>
+              <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customHeadingColor || state.customTextColor || (THEMES[state.theme]||THEMES.obsidian).text}" oninput="state.customHeadingColor=this.value; render();">
+            </div>
+            <div>
+              <label class="text-slate-400">Accent / Labels Color</label>
+              <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customAccentColor || (THEMES[state.theme]||THEMES.obsidian).accent}" oninput="state.customAccentColor=this.value; render();">
+            </div>
+            <div>
+              <label class="text-slate-400">Body Text Color</label>
               <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customTextColor || (THEMES[state.theme]||THEMES.obsidian).text}" oninput="state.customTextColor=this.value; render();">
             </div>
             <div>
-              <label class="text-slate-400">Custom Accent Color</label>
-              <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customAccentColor || (THEMES[state.theme]||THEMES.obsidian).accent}" oninput="state.customAccentColor=this.value; render();">
+              <label class="text-slate-400">Subtitles / Muted Color</label>
+              <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customMutedColor || (THEMES[state.theme]||THEMES.obsidian).muted}" oninput="state.customMutedColor=this.value; render();">
             </div>
           </div>
-          <button onclick="state.customTextColor=''; state.customAccentColor=''; render(); renderEditor();" class="text-[11px] underline text-slate-400">Reset custom colors to theme defaults</button>
-          <div>
-            <label class="text-slate-400">Heading Font</label>
-            <select class="c-input mt-1" onchange="state.headingFont=this.value; render();">
-              ${HEADING_FONTS.map(f => `<option value="${escapeHtml(f.value)}" ${state.headingFont===f.value?"selected":""}>${f.label}</option>`).join("")}
-            </select>
-          </div>
-          <div>
-            <label class="text-slate-400">Body / Multi-Language Font</label>
+          <button onclick="state.customTextColor=''; state.customAccentColor=''; state.customHeadingColor=''; state.customMutedColor=''; render(); renderEditor();" class="text-[11px] underline text-slate-400">Reset all custom colors to theme defaults</button>
             <select class="c-input mt-1" onchange="state.bodyFont=this.value; render();">
               ${BODY_FONTS.map(f => `<option value="${escapeHtml(f.value)}" ${state.bodyFont===f.value?"selected":""}>${f.label}</option>`).join("")}
             </select>
@@ -902,14 +918,19 @@
       render();
       if (db) {
         try {
+          const payloadSize = new Blob([JSON.stringify(state)]).size;
+          if (payloadSize > 950000) {
+            toast(`Too large (${Math.round(payloadSize/1024)} KB). Remove 1-2 gallery photos.`);
+            return;
+          }
           await db.collection("cards").doc("drsksreekanth").set(state);
-          toast("Saved & synced to cloud!");
+          toast("✅ Saved & synced to cloud!");
         } catch (err) {
-          console.warn("Cloud sync failed:", err);
-          toast("Saved locally! (Cloud offline or size limit)");
+          console.error("Cloud sync failed:", err);
+          toast("Sync error: " + (err.code || err.message || "Check Firebase rules"));
         }
       } else {
-        toast("Saved locally!");
+        toast("Saved locally! (Firebase offline)");
       }
     }
 
