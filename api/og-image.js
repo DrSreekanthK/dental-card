@@ -37,5 +37,5 @@ export default async function handler(req, res) {
     console.error("og-image error:", err);
   }
 
-  return res.redirect(302, "/icon.png?v=3");
+  return res.redirect(302, "/icon.png?v=4");
 }
