@@ -2,164 +2,183 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. S. K. Sreekanth Dental Clinic</title>
-  <meta name="theme-color" content="#0b0f19" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon.png?v=3" />
-  <link rel="apple-touch-icon" href="icon.png?v=3" />
-
-  <!-- Rich Link Preview (WhatsApp, LinkedIn, Facebook, X) -->
-  <meta property="og:title" content="Dr. S. K. Sreekanth Dental Clinic" />
-  <meta property="og:description" content="Multidisciplinary & Cosmetic Dentistry • Practicing Since 1995 • Chennai" />
-  <meta property="og:image" content="https://doctorsreek.vercel.app/og-image.png" />
-  <meta property="og:image:secure_url" content="https://doctorsreek.vercel.app/og-image.png" />
-  <meta property="og:image:type" content="image/jpeg" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta id="og-image-meta" property="og:image" content="https://doctorsreek.vercel.app/og-image.png?card=drsksreekanth" />
+  <meta id="og-secure-meta" property="og:image:secure_url" content="https://doctorsreek.vercel.app/og-image.png?card=drsksreekanth" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="https://doctorsreek.vercel.app/" />
-  <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. S. K. Sreekanth Dental Clinic" />
-  <meta name="twitter:description" content="Multidisciplinary & Cosmetic Dentistry • Practicing Since 1995 • Chennai" />
-  <meta name="twitter:image" content="https://doctorsreek.vercel.app/og-image.png" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts including Multi-Language Support (English, Tamil, Hindi, Telugu, Malayalam) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Lora:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Firebase Compat SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #121826;
-      --card-2: #171f31;
-      --border: rgba(212,175,55,0.22);
-      --accent: #d4af37;
-      --accent-soft: rgba(212,175,55,0.14);
-      --text: #f8fafc;
-      --heading-color: #f8fafc;
-      --muted: #94a3b8;
-      --bg-image: none;
-      --font-heading: 'Playfair Display', Georgia, serif;
-      --font-body: 'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', system-ui, sans-serif;
-      --font-scale: 1;
+      --bg: #071912;
+      --panel: #0e2a1f;
+      --text: #ecfdf5;
+      --muted: #a7f3d0;
+      --accent: #34d399;
     }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { font-size: calc(16px * var(--font-scale)); }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: var(--font-body);
-      background-color: var(--bg);
-      background-image: var(--bg-image);
-      background-attachment: fixed;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      padding: 20px 16px 96px;
     }
-    .font-serif-display { font-family: var(--font-heading); color: var(--heading-color); }
-    .shape-circle { border-radius: 9999px; }
-    .shape-square { border-radius: 6px; }
-    .shape-arch { border-radius: 9999px 9999px 18px 18px; }
-    .shape-arch-bottom { border-radius: 18px 18px 9999px 9999px; }
-    .shape-pill { border-radius: 9999px; }
-    .shape-oval { border-radius: 50% / 40%; }
-    .shape-hexagon { clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%); }
-    .shape-octagon { clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); }
-    .shape-pentagon { clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); }
-    .shape-diamond { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
-    .shape-shield { clip-path: polygon(50% 0%, 100% 18%, 88% 72%, 50% 100%, 12% 72%, 0% 18%); }
-    .shape-crest { clip-path: polygon(10% 0%, 90% 0%, 100% 18%, 92% 72%, 50% 100%, 8% 72%, 0% 18%); }
-    .shape-badge { border-radius: 26% 74% 70% 30% / 30% 30% 70% 70%; }
-    .shape-ticket { clip-path: polygon(0% 15%, 10% 15%, 10% 0%, 90% 0%, 90% 15%, 100% 15%, 100% 85%, 90% 85%, 90% 100%, 10% 100%, 10% 85%, 0% 85%); }
-    .shape-triangle { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
-    .shape-star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-    .shape-heart { clip-path: polygon(50% 90%, 10% 50%, 0% 30%, 15% 5%, 35% 5%, 50% 25%, 65% 5%, 85% 5%, 100% 30%, 90% 50%); }
-    .shape-leaf { border-radius: 0 70% 0 70%; }
-    .shape-squircle { border-radius: 30%; }
-    .shape-blob { border-radius: 62% 38% 46% 54% / 60% 63% 37% 40%; }
-    .shape-cushion { border-radius: 22% 22% 22% 22% / 30% 30% 30% 30%; }
-    .shape-teardrop { border-radius: 50% 50% 50% 0; }
-    .shape-scallop { border-radius: 42% 58% 45% 55% / 55% 42% 58% 45%; }
-    .shape-banner { clip-path: polygon(0% 0%, 100% 0%, 100% 82%, 50% 100%, 0% 82%); }
-    .shape-frame { border-radius: 14px; padding: 4px; box-shadow: inset 0 0 0 2px var(--accent); }
-    .shape-parallelogram { clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%); }
-
-    .ba-container { position: relative; overflow: hidden; border-radius: 14px; user-select: none; }
-    .ba-container img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .ba-after { position: absolute; inset: 0; overflow: hidden; width: 50%; }
-    .ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--accent); pointer-events: none; }
-
-    /* Subtle themed card boxes */
-    .c-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 20px;
     }
-    .c-muted { color: var(--muted); }
-    .c-accent { color: var(--accent); }
-    .c-btn-primary {
-      background: var(--accent);
-      color: #0b0f19;
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .badge { font-size: 12px; color: var(--muted); }
+    .hero { text-align: center; margin-top: 16px; }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 24px; object-fit: cover;
+      border: 2px solid var(--accent); background: rgba(255,255,255,0.06);
     }
-    .c-input {
-      width: 100%;
-      padding: 0.55rem 0.75rem;
-      border-radius: 0.65rem;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #f8fafc;
-      font-size: 0.8rem;
-      outline: none;
+    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: var(--text); text-decoration: none;
+      font-size: 13px; cursor: pointer;
     }
-    .c-input:focus { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #052e16; font-weight: 700; border: none; }
+    .cta-row { display: flex; gap: 10px; margin-bottom: 16px; }
+    .cta-row > * { flex: 1; }
+    .section { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .section h3 { margin: 0 0 10px; font-size: 14px; letter-spacing: 0.04em; color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .thumb { width: 100%; height: 130px; object-fit: cover; border-radius: 12px; background: rgba(255,255,255,0.05); }
+    .empty { font-size: 13px; color: var(--muted); opacity: 0.85; }
+    #edit-fab {
+      position: fixed; right: 16px; bottom: 16px; z-index: 50;
+      display: none; padding: 12px 16px; border-radius: 999px;
+      background: var(--accent); color: #052e16; font-weight: 700; border: none; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    .drawer {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .drawer.open { display: flex; }
+    .panel {
+      width: 100%; max-width: 560px; max-height: 88vh; overflow: auto;
+      background: #0b1f17; border: 1px solid rgba(255,255,255,0.2); border-radius: 18px; padding: 18px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    input, textarea, select {
+      width: 100%; margin-top: 4px; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.18); background: #06130e; color: var(--text);
+    }
+    .status { margin-top: 10px; font-size: 13px; color: var(--muted); }
   </style>
 </head>
-<body class="pb-24">
+<body>
+  <main class="card" id="card-root">
+    <div class="topbar">
+      <div class="badge" id="card-id-label">Card ID: drsksreekanth</div>
+      <div class="badge" id="sync-status">Loading cloud...</div>
+    </div>
 
-  <!-- Main Card Container -->
-  <main id="app" class="max-w-md mx-auto px-4 pt-5 pb-10 space-y-5"></main>
+    <div class="hero">
+      <img id="view-photo" class="avatar" alt="Doctor Photo" />
+      <h1 id="view-name" style="margin:12px 0 4px;font-size:24px;"></h1>
+      <div id="view-role" class="badge"></div>
+    </div>
 
-  <!-- Floating Edit Button (ONLY visible when opened with ?admin=1) -->
-  <button id="editBtn" onclick="openEditor()" class="hidden fixed bottom-20 left-5 z-[45] items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold shadow-2xl border transition hover:scale-105 active:scale-95" style="background:#111827; border-color:var(--accent); color:var(--accent);">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-    Edit Card
-  </button>
+    <div class="actions">
+      <a id="btn-call" class="btn" href="#">Call</a>
+      <a id="btn-wa" class="btn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="btn-email" class="btn" href="#">Email</a>
+      <a id="btn-map" class="btn" href="#" target="_blank" rel="noopener">Maps</a>
+    </div>
 
-  <!-- Generic Overlay Modal (QR, Location Picker, PIN, Lightbox) -->
-  <div id="overlayModal" class="hidden fixed inset-0 z-[70] items-center justify-center bg-black/75 p-4" onclick="if(event.target===this)closeOverlay()">
-    <div id="overlayContent" class="w-full max-w-sm rounded-2xl p-5 shadow-2xl border text-center" style="background:#111827; border-color:var(--border); color:#f8fafc;"></div>
-  </div>
+    <div class="cta-row">
+      <button class="btn btn-primary" id="btn-vcf" type="button">Save Contact to Phone</button>
+      <button class="btn" id="btn-share" type="button">Share Card</button>
+    </div>
 
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[90] px-4 py-2 rounded-full text-xs font-semibold shadow-2xl border" style="background:#111827; border-color:var(--accent); color:var(--accent);"></div>
+    <section class="section">
+      <h3>ABOUT &amp; CLINIC</h3>
+      <p id="view-about" class="empty" style="margin:0;"></p>
+    </section>
 
-  <!-- Full-Screen Editor Modal -->
-  <div id="editorModal" class="hidden fixed inset-0 z-[60] bg-black/80 items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-lg max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-2xl border shadow-2xl overflow-hidden" style="background:#0f172a; border-color:rgba(212,175,55,0.3); color:#f8fafc;">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
-        <div>
-          <h2 class="font-serif-display text-base font-bold" style="color:var(--accent);">Edit Digital Card</h2>
-          <p class="text-[10px] text-slate-400">Auto-compresses images & syncs live to cloud</p>
-        </div>
-        <button onclick="closeEditor()" class="px-3 py-1.5 rounded-full text-xs bg-slate-800 text-slate-300">Close</button>
+    <section class="section">
+      <h3>GALLERY</h3>
+      <div id="view-gallery" class="grid-2"></div>
+    </section>
+
+    <section class="section">
+      <h3>CERTIFICATES &amp; AWARDS</h3>
+      <div id="view-certs" class="grid-2"></div>
+    </section>
+
+    <section class="section">
+      <h3>RICH PREVIEW IMAGE</h3>
+      <img id="view-og" class="thumb" style="height:180px;" alt="Rich Preview" />
+    </section>
+  </main>
+
+  <button id="edit-fab" type="button">Edit Card</button>
+
+  <div class="drawer" id="editor-drawer">
+    <div class="panel">
+      <div class="topbar">
+        <strong>Edit Concierge Card</strong>
+        <button class="btn" id="close-editor" type="button">Close</button>
       </div>
-      <div id="editorTabs" class="flex gap-1.5 overflow-x-auto px-4 py-2.5 border-b border-slate-800 text-[11px] font-semibold whitespace-nowrap"></div>
-      <div id="editorBody" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs"></div>
-      <div class="p-3.5 border-t border-slate-800 flex items-center justify-between gap-2 bg-slate-950/70">
-        <button onclick="resetToDefaults()" class="px-3 py-2 rounded-xl text-[11px] bg-slate-800 text-rose-300">Reset</button>
-        <button onclick="saveAndSync()" class="flex-1 py-2.5 rounded-xl text-xs font-bold shadow-lg" style="background:var(--accent); color:#0b0f19;">Save & Sync to Cloud</button>
+
+      <label>Card ID (locks cloud document)</label>
+      <input id="inp-card-id" />
+
+      <label>Admin PIN</label>
+      <input id="inp-pin" value="2908" />
+
+      <label>Doctor Name</label>
+      <input id="inp-name" />
+
+      <label>Role / Qualification</label>
+      <input id="inp-role" />
+
+      <label>Phone / Email / Maps URL</label>
+      <div class="grid-2">
+        <input id="inp-phone" placeholder="Phone" />
+        <input id="inp-email" placeholder="Email" />
       </div>
+      <input id="inp-map" placeholder="Google Maps URL" />
+
+      <label>About</label>
+      <textarea id="inp-about" rows="3"></textarea>
+
+      <label>Doctor Photo (auto-compressed JPEG)</label>
+      <input type="file" id="file-photo" accept="image/*" />
+
+      <label>Rich Preview / WhatsApp Share Image (auto-compressed JPEG)</label>
+      <input type="file" id="file-og" accept="image/*" />
+
+      <label>Gallery Photos (add multiple)</label>
+      <input type="file" id="file-gallery" accept="image/*" multiple />
+
+      <label>Certificates &amp; Awards (add multiple)</label>
+      <input type="file" id="file-certs" accept="image/*" multiple />
+
+      <div class="cta-row" style="margin-top:16px;">
+        <button class="btn btn-primary" id="btn-save" type="button">Save &amp; Sync to Cloud</button>
+      </div>
+      <div class="status" id="editor-status"></div>
     </div>
   </div>
 
-  <script>
-    // Firebase Configuration
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
     const firebaseConfig = {
       apiKey: "AIzaSyDUXlSiIWo7_X1PCcDQ7oVyfX_myCF6ws8",
       authDomain: "dr-sreekanth-dental-clinic.firebaseapp.com",
@@ -168,820 +187,229 @@
       messagingSenderId: "151035902747",
       appId: "1:151035902747:web:ad6685993fc10fd21071be"
     };
-    let db = null;
-    try {
-      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-      db = firebase.firestore();
-    } catch (e) {
-      console.warn("Firebase offline:", e);
-    }
 
-    const STORAGE_KEY = "drsks_card_v3";
-    const IS_ADMIN_MODE = new URLSearchParams(window.location.search).get("admin") === "1";
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-    const SHAPES = [
-      "none","rounded","circle","square","arch","arch-bottom","pill","oval",
-      "hexagon","octagon","pentagon","diamond","shield","crest","badge",
-      "ticket","triangle","star","heart","leaf","squircle","blob",
-      "cushion","teardrop","scallop","banner","frame","parallelogram"
-    ];
+    const params = new URLSearchParams(location.search);
+    const isAdmin = params.get("admin") === "1";
+    let activeCardId = (params.get("card") || "drsksreekanth").trim() || "drsksreekanth";
+    let unlocked = false;
+    let unsubscribe = null;
 
-    const THEMES = {
-      obsidian: { name: "Obsidian Gold", bg: "#0b0f19", card: "#121826", card2: "#171f31", accent: "#d4af37", text: "#f8fafc", muted: "#94a3b8", border: "rgba(212,175,55,0.25)", bgImg: "none" },
-      emerald:  { name: "Royal Emerald", bg: "#061914", card: "#0d2922", card2: "#12382e", accent: "#34d399", text: "#ecfdf5", muted: "#86efac", border: "rgba(52,211,153,0.25)", bgImg: "none" },
-      sapphire: { name: "Midnight Sapphire", bg: "#061124", card: "#0c1e3d", card2: "#122b54", accent: "#60a5fa", text: "#eff6ff", muted: "#93c5fd", border: "rgba(96,165,250,0.25)", bgImg: "none" },
-      crimson:  { name: "Ruby Crimson", bg: "#1a080d", card: "#2a0e16", card2: "#38141f", accent: "#fb7185", text: "#fff1f2", muted: "#fda4af", border: "rgba(251,113,133,0.25)", bgImg: "none" },
-      ivory:    { name: "Pearl Ivory (Bright)", bg: "#f8f6f1", card: "#ffffff", card2: "#f1ede4", accent: "#b48a28", text: "#1e293b", muted: "#64748b", border: "rgba(180,138,40,0.28)", bgImg: "none" },
-      amethyst: { name: "Amethyst Luxe", bg: "#12091c", card: "#1e1030", card2: "#2a1742", accent: "#c084fc", text: "#faf5ff", muted: "#d8b4fe", border: "rgba(192,132,252,0.25)", bgImg: "none" },
-      teal:     { name: "Teal Medical", bg: "#061a1d", card: "#0b292e", card2: "#103a40", accent: "#2dd4bf", text: "#f0fdfa", muted: "#99f6e4", border: "rgba(45,212,191,0.25)", bgImg: "none" },
-      rose:     { name: "Rose Bronze", bg: "#1a1110", card: "#281b19", card2: "#362522", accent: "#e8a598", text: "#fdf2f0", muted: "#d4b5af", border: "rgba(232,165,152,0.25)", bgImg: "none" },
-      // Bright, Nature & Graphic Themes
-      ocean:    { name: "🌊 Ocean Breeze", bg: "#e0f2fe", card: "rgba(255,255,255,0.92)", card2: "#bae6fd", accent: "#0284c7", text: "#0c4a6e", muted: "#0369a1", border: "rgba(2,132,199,0.28)", bgImg: "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%)" },
-      tropical: { name: "🌿 Tropical Mint", bg: "#ecfdf5", card: "rgba(255,255,255,0.93)", card2: "#d1fae5", accent: "#059669", text: "#064e3b", muted: "#047857", border: "rgba(5,150,105,0.25)", bgImg: "linear-gradient(160deg, #ecfdf5 0%, #a7f3d0 100%)" },
-      sunset:   { name: "🌅 Sunset Coral", bg: "#fff1f2", card: "rgba(255,255,255,0.93)", card2: "#ffe4e6", accent: "#e11d48", text: "#4c0519", muted: "#9f1239", border: "rgba(225,29,72,0.22)", bgImg: "linear-gradient(145deg, #fef3c7 0%, #fecdd3 55%, #fda4af 100%)" },
-      lavender: { name: "💐 Lavender Mist", bg: "#f5f3ff", card: "rgba(255,255,255,0.94)", card2: "#ede9fe", accent: "#7c3aed", text: "#2e1065", muted: "#5b21b6", border: "rgba(124,58,237,0.22)", bgImg: "linear-gradient(145deg, #f5f3ff 0%, #ddd6fe 100%)" },
-      forest:   { name: "🌲 Forest Canopy", bg: "#0f261c", card: "rgba(19,46,34,0.92)", card2: "#1b3f2f", accent: "#86efac", text: "#f0fdf4", muted: "#bbf7d0", border: "rgba(134,239,172,0.28)", bgImg: "radial-gradient(circle at top right, #1e4d37 0%, #0f261c 65%)" },
-      blossom:  { name: "🌸 Cherry Blossom", bg: "#fdf2f8", card: "rgba(255,255,255,0.95)", card2: "#fce7f3", accent: "#db2777", text: "#500724", muted: "#9d174d", border: "rgba(219,39,119,0.22)", bgImg: "linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 100%)" },
-      solar:    { name: "☀️ Solar Gold (Bright)", bg: "#fefce8", card: "rgba(255,255,255,0.95)", card2: "#fef9c3", accent: "#ca8a04", text: "#422006", muted: "#854d0e", border: "rgba(202,138,4,0.28)", bgImg: "linear-gradient(135deg, #fefce8 0%, #fef08a 100%)" },
-      arctic:   { name: "❄️ Arctic Sky", bg: "#f8fafc", card: "#ffffff", card2: "#e2e8f0", accent: "#0ea5e9", text: "#0f172a", muted: "#475569", border: "rgba(14,165,233,0.25)", bgImg: "linear-gradient(180deg, #f8fafc 0%, #e0f2fe 100%)" },
-      sage:     { name: "🍃 Botanical Sage", bg: "#f2f5f0", card: "#ffffff", card2: "#e3e8df", accent: "#4d7c0f", text: "#1a2e05", muted: "#3f6212", border: "rgba(77,124,15,0.25)", bgImg: "radial-gradient(circle at bottom left, #d9f99d 0%, #f2f5f0 60%)" },
-      citrus:   { name: "🍊 Citrus Burst", bg: "#fff7ed", card: "rgba(255,255,255,0.95)", card2: "#ffedd5", accent: "#ea580c", text: "#431407", muted: "#9a3412", border: "rgba(234,88,12,0.22)", bgImg: "linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)" },
-      aurora:   { name: "🌌 Aurora Graphic", bg: "#0f172a", card: "rgba(15,23,42,0.82)", card2: "rgba(30,41,59,0.9)", accent: "#38bdf8", text: "#f8fafc", muted: "#94a3b8", border: "rgba(56,189,248,0.3)", bgImg: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #064e3b 100%)" },
-      marble:   { name: "🤍 Pure Marble White", bg: "#ffffff", card: "#f8fafc", card2: "#f1f5f9", accent: "#334155", text: "#0f172a", muted: "#64748b", border: "rgba(51,65,85,0.18)", bgImg: "radial-gradient(circle at 20% 20%, #f1f5f9 0%, #ffffff 60%)" }
-    };
-
-    const HEADING_FONTS = [
-      { label: "Playfair Display (Classic)", value: "'Playfair Display', Georgia, serif" },
-      { label: "Cinzel (Luxury Royal)", value: "'Cinzel', Georgia, serif" },
-      { label: "Lora (Elegant Serif)", value: "'Lora', Georgia, serif" },
-      { label: "Montserrat (Modern Bold)", value: "'Montserrat', sans-serif" },
-      { label: "Poppins (Clean Geometric)", value: "'Poppins', sans-serif" },
-      { label: "Noto Sans Tamil", value: "'Noto Sans Tamil', sans-serif" },
-      { label: "Noto Sans Hindi (Devanagari)", value: "'Noto Sans Devanagari', sans-serif" }
-    ];
-
-    const BODY_FONTS = [
-      { label: "Inter + Multi-Language (Default)", value: "'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif" },
-      { label: "Poppins + Multi-Language", value: "'Poppins', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif" },
-      { label: "Montserrat", value: "'Montserrat', 'Noto Sans Tamil', sans-serif" },
-      { label: "Noto Sans Tamil (தமிழ்)", value: "'Noto Sans Tamil', 'Inter', sans-serif" },
-      { label: "Noto Sans Hindi (हिन्दी)", value: "'Noto Sans Devanagari', 'Inter', sans-serif" },
-      { label: "Noto Sans Telugu (తెలుగు)", value: "'Noto Sans Telugu', 'Inter', sans-serif" },
-      { label: "Noto Sans Malayalam (മലയാളം)", value: "'Noto Sans Malayalam', 'Inter', sans-serif" }
-    ];
-
-    const defaultState = {
-      clinicName: "Dr. S. K. Sreekanth Dental Clinic",
-      tagline: "Multidisciplinary & Cosmetic Dentistry",
-      estText: "EST. 1995 • CHENNAI",
-      regNo: "REGN. NO. 2908",
-      sinceText: "Practicing Since 1995",
-      name: "Dr. S. K. Sreekanth",
-      designation: "SENIOR CONSULTANT DENTAL SURGEON",
-      badgeText: "Hon. Secretary, Indian Dental Association – Chengalpattu Branch",
-      about: "Delivering ethical, precision-driven multidisciplinary and cosmetic dental care in Chennai since 1995. Specializing in aesthetic smile makeovers, clear aligners, dental implants, laser dentistry & comprehensive care.",
-      phone: "+919840000000",
-      whatsapp: "919840000000",
-      email: "drsksreekanth@gmail.com",
-      mapsUrl: "https://maps.google.com/?q=Chennai,India",
-      logoUrl: "icon.png?v=3",
-      logoShape: "rounded",
-      photoUrl: "",
-      photoShape: "arch",
+    let state = {
+      pin: "2908",
+      name: "Dr. S. K. Sreekanth, BDS",
+      role: "Senior Consultant Dental Surgeon • Regn. No. 2908",
+      phone: "9381993739",
+      email: "drsreek@gmail.com",
+      mapUrl: "https://maps.google.com/?q=123/94,+Santhome+High+Road,+Chennai+600028",
+      about: "Multidisciplinary & Cosmetic Dentistry in Chennai.",
+      photoUrl: "/icon.png?v=3",
       ogImageData: "",
-      treatments: [
-        "Cosmetic Smile Makeovers",
-        "Dental Implants & Full Mouth Rehab",
-        "Clear Aligners & Orthodontics",
-        "Root Canal & Laser Dentistry",
-        "Pediatric & Preventive Care"
-      ],
-      clinics: [
-        {
-          id: "c1",
-          type: "Clinic",
-          label: "Main Clinic – Chennai",
-          address: "Chennai, Tamil Nadu, India",
-          timings: "Mon – Sat: 10:00 AM – 8:00 PM",
-          phone: "+919840000000",
-          mapsUrl: "https://maps.google.com/?q=Chennai,India"
-        }
-      ],
-      residence: {
-        enabled: false,
-        label: "Residence",
-        address: "",
-        mapsUrl: ""
-      },
-      customSections: [],
       gallery: [],
       certificates: [],
-      beforeImg: "",
-      afterImg: "",
-      upiId: "",
-      googleReviewUrl: "",
-      socials: { instagram: "", facebook: "", linkedin: "", youtube: "", website: "" },
-      footerTagline: "Excellence in Multidisciplinary & Cosmetic Dentistry",
-      theme: "obsidian",
-      headingFont: "'Playfair Display', Georgia, serif",
-      bodyFont: "'Inter', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif",
-      fontScale: 1,
-      customTextColor: "",
-      customAccentColor: "",
-      customHeadingColor: "",
-      customMutedColor: "",
-      adminPin: "2908",
-      vis: {
-        about: true,
-        treatments: true,
-        locations: true,
-        customSections: true,
-        gallery: true,
-        beforeAfter: true,
-        certificates: true,
-        payment: true,
-        socials: true
-      }
+      version: Date.now()
     };
 
-    let state = loadLocal();
-    let activeTab = "Brand";
-
-    function loadLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return mergeState(parsed);
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(defaultState));
-    }
-
-    function mergeState(data) {
-      return {
-        ...defaultState,
-        ...data,
-        vis: { ...defaultState.vis, ...(data.vis || {}) },
-        socials: { ...defaultState.socials, ...(data.socials || {}) },
-        residence: { ...defaultState.residence, ...(data.residence || {}) },
-        clinics: Array.isArray(data.clinics) && data.clinics.length ? data.clinics : defaultState.clinics,
-        customSections: Array.isArray(data.customSections) ? data.customSections : [],
-        treatments: Array.isArray(data.treatments) ? data.treatments : defaultState.treatments,
-        gallery: Array.isArray(data.gallery) ? data.gallery : [],
-        certificates: Array.isArray(data.certificates) ? data.certificates : []
+    const compressImage = (file, maxW = 900, quality = 0.72) => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = reader.result;
       };
-    }
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
 
-    function saveLocal() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-
-    function applyTheme() {
-      const t = THEMES[state.theme] || THEMES.obsidian;
-      const root = document.documentElement;
-      root.style.setProperty("--bg", t.bg);
-      root.style.setProperty("--bg-image", t.bgImg || "none");
-      root.style.setProperty("--card", t.card);
-      root.style.setProperty("--card-2", t.card2);
-      root.style.setProperty("--border", t.border);
-      root.style.setProperty("--accent", state.customAccentColor || t.accent);
-      root.style.setProperty("--text", state.customTextColor || t.text);
-      root.style.setProperty("--heading-color", state.customHeadingColor || state.customTextColor || t.text);
-      root.style.setProperty("--muted", state.customMutedColor || t.muted);
-      root.style.setProperty("--font-heading", state.headingFont || "'Playfair Display', Georgia, serif");
-      root.style.setProperty("--font-body", state.bodyFont || "'Inter', sans-serif");
-      root.style.setProperty("--font-scale", String(state.fontScale || 1));
-    }
-
-    function escapeHtml(s) {
-      return String(s || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
-    }
-
-    function copyText(txt, msg = "Copied!") {
-      navigator.clipboard?.writeText(txt).then(() => toast(msg)).catch(() => toast(txt));
-    }
-
-    function closeOverlay() {
-      const m = document.getElementById("overlayModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function showOverlay(html) {
-      document.getElementById("overlayContent").innerHTML = html;
-      const m = document.getElementById("overlayModal");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-
-    function shareCard() {
-      const publicUrl = window.location.origin + window.location.pathname + "?v=" + Date.now().toString(36);
-      if (navigator.share) {
-        navigator.share({ title: state.clinicName, text: state.name + " – " + state.designation, url: publicUrl }).catch(() => {});
-      } else {
-        copyText(publicUrl, "Public link copied!");
+    const renderImages = (container, items, emptyText) => {
+      container.innerHTML = "";
+      if (!items || !items.length) {
+        container.innerHTML = `<div class="empty">${emptyText}</div>`;
+        return;
       }
-    }
-
-    function openQrModal() {
-      const publicUrl = window.location.origin + window.location.pathname;
-      const url = encodeURIComponent(publicUrl);
-      showOverlay(`
-        <h3 class="font-serif-display text-lg mb-3" style="color:var(--accent);">Scan Digital Card</h3>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}" class="w-48 h-48 mx-auto rounded-xl bg-white p-2" />
-        <p class="text-[11px] text-slate-400 mt-3 break-all">${escapeHtml(publicUrl)}</p>
-        <button onclick="closeOverlay()" class="mt-4 px-5 py-2 rounded-full text-xs font-semibold" style="background:var(--accent); color:#0b0f19;">Close</button>
-      `);
-    }
-
-    // Multi-Location Popup Selector (Clinics + Residence)
-    function openLocationPicker() {
-      const items = [];
-      (state.clinics || []).forEach(c => {
-        if (c.mapsUrl || c.address) {
-          const href = c.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(c.address)}`;
-          items.push(`
-            <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="block text-left p-3 rounded-xl border border-slate-700 hover:border-amber-400 transition bg-slate-900/70">
-              <div class="text-xs font-bold" style="color:var(--accent);">🏥 ${escapeHtml(c.label || "Clinic")}</div>
-              ${c.address ? `<div class="text-[11px] text-slate-300 mt-0.5">${escapeHtml(c.address)}</div>` : ""}
-              ${c.timings ? `<div class="text-[10px] text-slate-400 mt-0.5">🕒 ${escapeHtml(c.timings)}</div>` : ""}
-            </a>
-          `);
-        }
+      items.forEach((src) => {
+        const img = document.createElement("img");
+        img.className = "thumb";
+        img.src = src;
+        container.appendChild(img);
       });
-      if (state.residence && state.residence.enabled && (state.residence.mapsUrl || state.residence.address)) {
-        const href = state.residence.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(state.residence.address)}`;
-        items.push(`
-          <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="block text-left p-3 rounded-xl border border-slate-700 hover:border-amber-400 transition bg-slate-900/70">
-            <div class="text-xs font-bold" style="color:var(--accent);">🏠 ${escapeHtml(state.residence.label || "Residence")}</div>
-            ${state.residence.address ? `<div class="text-[11px] text-slate-300 mt-0.5">${escapeHtml(state.residence.address)}</div>` : ""}
-          </a>
-        `);
-      }
-      if (!items.length && state.mapsUrl) {
-        window.open(state.mapsUrl, "_blank");
-        return;
-      }
-      if (items.length === 1) {
-        const single = state.clinics[0] || state.residence;
-        const href = single.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(single.address)}`;
-        window.open(href, "_blank");
-        return;
-      }
-      showOverlay(`
-        <h3 class="font-serif-display text-lg mb-1" style="color:var(--accent);">Choose Location</h3>
-        <p class="text-[11px] text-slate-400 mb-3">Tap any address to open in Google Maps</p>
-        <div class="space-y-2.5 max-h-72 overflow-y-auto">${items.join("")}</div>
-        <button onclick="closeOverlay()" class="mt-4 px-5 py-2 rounded-full text-xs font-semibold bg-slate-800 text-slate-200">Close</button>
-      `);
+    };
+
+    const render = () => {
+      document.getElementById("card-id-label").textContent = `Card ID: ${activeCardId}`;
+      document.getElementById("view-name").textContent = state.name || "";
+      document.getElementById("view-role").textContent = state.role || "";
+      document.getElementById("view-about").textContent = state.about || "";
+      document.getElementById("view-photo").src = state.photoUrl || "/icon.png?v=3";
+      document.getElementById("view-og").src = state.ogImageData || state.photoUrl || "/icon.png?v=3";
+
+      const cleanPhone = (state.phone || "").replace(/\D/g, "");
+      document.getElementById("btn-call").href = cleanPhone ? `tel:${cleanPhone}` : "#";
+      document.getElementById("btn-wa").href = cleanPhone ? `https://wa.me/91${cleanPhone.slice(-10)}` : "#";
+      document.getElementById("btn-email").href = state.email ? `mailto:${state.email}` : "#";
+      document.getElementById("btn-map").href = state.mapUrl || "#";
+
+      renderImages(document.getElementById("view-gallery"), state.gallery, "No gallery photos added yet.");
+      renderImages(document.getElementById("view-certs"), state.certificates, "No certificates added yet.");
+
+      const ogUrl = `${location.origin}/og-image.png?card=${encodeURIComponent(activeCardId)}&v=${state.version || 1}`;
+      document.getElementById("og-image-meta").setAttribute("content", ogUrl);
+      document.getElementById("og-secure-meta").setAttribute("content", ogUrl);
+    };
+
+    const hydrateEditor = () => {
+      document.getElementById("inp-card-id").value = activeCardId;
+      document.getElementById("inp-pin").value = state.pin || "2908";
+      document.getElementById("inp-name").value = state.name || "";
+      document.getElementById("inp-role").value = state.role || "";
+      document.getElementById("inp-phone").value = state.phone || "";
+      document.getElementById("inp-email").value = state.email || "";
+      document.getElementById("inp-map").value = state.mapUrl || "";
+      document.getElementById("inp-about").value = state.about || "";
+    };
+
+    const subscribeCard = (cardId) => {
+      if (unsubscribe) unsubscribe();
+      const ref = doc(db, "cards", cardId);
+      unsubscribe = onSnapshot(ref, (snap) => {
+        if (snap.exists()) {
+          state = { ...state, ...snap.data() };
+          render();
+          if (document.getElementById("editor-drawer").classList.contains("open")) hydrateEditor();
+          document.getElementById("sync-status").textContent = "Cloud synced";
+        } else {
+          render();
+          document.getElementById("sync-status").textContent = "New card ID";
+        }
+      }, (err) => {
+        document.getElementById("sync-status").textContent = `Sync error: ${err.code}`;
+      });
+    };
+
+    if (isAdmin) {
+      const fab = document.getElementById("edit-fab");
+      fab.style.display = "block";
+      fab.addEventListener("click", async () => {
+        if (!unlocked) {
+          const entered = prompt("Enter Admin PIN:");
+          if (entered !== (state.pin || "2908")) {
+            alert("Incorrect PIN.");
+            return;
+          }
+          unlocked = true;
+        }
+        const snap = await getDoc(doc(db, "cards", activeCardId));
+        if (snap.exists()) state = { ...state, ...snap.data() };
+        hydrateEditor();
+        document.getElementById("editor-drawer").classList.add("open");
+      });
     }
 
-    function saveVCard() {
-      const firstClinic = (state.clinics && state.clinics[0]) || {};
-      const lines = [
+    document.getElementById("close-editor").addEventListener("click", () => {
+      document.getElementById("editor-drawer").classList.remove("open");
+    });
+
+    document.getElementById("file-photo").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      state.photoUrl = await compressImage(f, 800, 0.72);
+      render();
+    });
+
+    document.getElementById("file-og").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      state.ogImageData = await compressImage(f, 1200, 0.72);
+      render();
+    });
+
+    document.getElementById("file-gallery").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) state.gallery.push(await compressImage(f, 900, 0.68));
+      render();
+    });
+
+    document.getElementById("file-certs").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) state.certificates.push(await compressImage(f, 900, 0.68));
+      render();
+    });
+
+    document.getElementById("btn-save").addEventListener("click", async () => {
+      const status = document.getElementById("editor-status");
+      const nextCardId = (document.getElementById("inp-card-id").value || "drsksreekanth").trim();
+      const nextState = {
+        ...state,
+        pin: document.getElementById("inp-pin").value.trim() || "2908",
+        name: document.getElementById("inp-name").value.trim(),
+        role: document.getElementById("inp-role").value.trim(),
+        phone: document.getElementById("inp-phone").value.trim(),
+        email: document.getElementById("inp-email").value.trim(),
+        mapUrl: document.getElementById("inp-map").value.trim(),
+        about: document.getElementById("inp-about").value.trim(),
+        version: Date.now()
+      };
+
+      const approxBytes = new Blob([JSON.stringify(nextState)]).size;
+      if (approxBytes > 950000) {
+        status.textContent = "Images total is near Firestore 1 MB limit. Remove a gallery/certificate photo and retry.";
+        return;
+      }
+
+      try {
+        await setDoc(doc(db, "cards", nextCardId), nextState, { merge: true });
+        state = nextState;
+        if (nextCardId !== activeCardId) {
+          activeCardId = nextCardId;
+          subscribeCard(activeCardId);
+        }
+        render();
+        status.textContent = `Saved to cards/${activeCardId}. Share URL updated.`;
+      } catch (err) {
+        status.textContent = `Save failed: ${err.message}`;
+      }
+    });
+
+    document.getElementById("btn-share").addEventListener("click", async () => {
+      const shareUrl = `${location.origin}/?card=${encodeURIComponent(activeCardId)}&v=${state.version || Date.now()}`;
+      if (navigator.share) {
+        await navigator.share({ title: state.name, url: shareUrl });
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+        alert(`Copied: ${shareUrl}`);
+      }
+    });
+
+    document.getElementById("btn-vcf").addEventListener("click", () => {
+      const vcf = [
         "BEGIN:VCARD",
         "VERSION:3.0",
         `FN:${state.name}`,
-        `ORG:${state.clinicName}`,
-        `TITLE:${state.designation}`,
+        `TITLE:${state.role}`,
         `TEL;TYPE=CELL:${state.phone}`,
         `EMAIL:${state.email}`,
-        firstClinic.address ? `ADR;TYPE=WORK:;;${firstClinic.address}` : "",
-        `URL:${window.location.origin + window.location.pathname}`,
         "END:VCARD"
-      ].filter(Boolean);
-      const blob = new Blob([lines.join("\r\n")], { type: "text/vcard" });
+      ].join("\n");
+      const blob = new Blob([vcf], { type: "text/vcard" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (state.name || "contact").replace(/\s+/g, "_") + ".vcf";
+      a.download = `${activeCardId}.vcf`;
       a.click();
-      toast("Contact saved!");
-    }
+    });
 
-    // ALWAYS compresses uploaded images to lightweight JPEG (under ~120 KB) so Firebase NEVER rejects them
-    function readImage(file, cb, maxDim = 640, quality = 0.72) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          let { width, height } = img;
-          if (width > maxDim || height > maxDim) {
-            if (width >= height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, width, height);
-          ctx.drawImage(img, 0, 0, width, height);
-          const compressed = canvas.toDataURL("image/jpeg", quality);
-          cb(compressed);
-        };
-        img.onerror = () => cb(e.target.result);
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function render() {
-      applyTheme();
-      const app = document.getElementById("app");
-      const logoSrc = state.logoUrl || "icon.png?v=3";
-      const photoHtml = state.photoUrl
-        ? `<img src="${escapeHtml(state.photoUrl)}" alt="${escapeHtml(state.name)}" class="w-40 h-44 object-cover object-top shadow-xl shape-${state.photoShape || "arch"}" style="border:3px solid var(--accent);" />`
-        : `<div class="w-40 h-44 flex items-center justify-center text-4xl font-serif-display shadow-xl shape-${state.photoShape || "arch"}" style="background:var(--card-2); border:3px solid var(--accent); color:var(--accent);">Dr</div>`;
-
-      const locationsHtml = state.vis.locations && ((state.clinics && state.clinics.length) || (state.residence && state.residence.enabled)) ? `
-        <section class="c-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent">Locations & Timings</h2>
-            <button onclick="openLocationPicker()" class="text-[10px] font-semibold px-2.5 py-1 rounded-full border" style="border-color:var(--border); color:var(--accent);">Open Map</button>
-          </div>
-          ${(state.clinics || []).map(c => {
-            const href = c.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(c.address || "")}`;
-            return `
-              <div class="p-3 rounded-xl border" style="background:var(--card-2); border-color:var(--border);">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="text-xs font-bold c-accent">🏥 ${escapeHtml(c.label || "Clinic")}</div>
-                    ${c.address ? `<div class="text-[11px] mt-1 leading-relaxed opacity-90">${escapeHtml(c.address)}</div>` : ""}
-                    ${c.timings ? `<div class="text-[10px] c-muted mt-1">🕒 ${escapeHtml(c.timings)}</div>` : ""}
-                  </div>
-                  <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold c-btn-primary">Map</a>
-                </div>
-              </div>`;
-          }).join("")}
-          ${state.residence && state.residence.enabled && (state.residence.address || state.residence.mapsUrl) ? `
-            <div class="p-3 rounded-xl border" style="background:var(--card-2); border-color:var(--border);">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold c-accent">🏠 ${escapeHtml(state.residence.label || "Residence")}</div>
-                  ${state.residence.address ? `<div class="text-[11px] mt-1 opacity-90">${escapeHtml(state.residence.address)}</div>` : ""}
-                </div>
-                <a href="${escapeHtml(state.residence.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(state.residence.address)}`)}" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold c-btn-primary">Map</a>
-              </div>
-            </div>` : ""}
-        </section>` : "";
-
-      const customSectionsHtml = state.vis.customSections && (state.customSections || []).length
-        ? state.customSections.map(cs => `
-          <section class="c-card rounded-2xl p-4 space-y-2">
-            ${cs.heading ? `<h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent">${escapeHtml(cs.heading)}</h2>` : ""}
-            ${cs.body ? `<p class="text-xs leading-relaxed whitespace-pre-line opacity-90">${escapeHtml(cs.body)}</p>` : ""}
-            ${cs.linkUrl ? `<a href="${escapeHtml(cs.linkUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold underline mt-1" style="color:var(--accent);">🔗 ${escapeHtml(cs.linkLabel || cs.linkUrl)}</a>` : ""}
-          </section>`).join("")
-        : "";
-
-      const socialsEntries = Object.entries(state.socials || {}).filter(([, v]) => v);
-      const socialsHtml = state.vis.socials && socialsEntries.length ? `
-        <section class="c-card rounded-2xl p-4">
-          <h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent mb-3">Connect Online</h2>
-          <div class="flex flex-wrap gap-2">
-            ${socialsEntries.map(([k, v]) => `<a href="${escapeHtml(v)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full text-[11px] font-semibold capitalize border" style="background:var(--card-2); border-color:var(--border); color:var(--accent);">${escapeHtml(k)}</a>`).join("")}
-          </div>
-        </section>` : "";
-
-      app.innerHTML = `
-        <!-- Top Bar -->
-        <div class="flex items-center justify-between">
-          <button onclick="openLocationPicker()" title="Locations" class="w-10 h-10 rounded-full c-card flex items-center justify-center shadow-lg transition hover:scale-105" style="color:var(--accent);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </button>
-          <div class="text-center">
-            <div class="text-[10px] tracking-[0.25em] c-muted uppercase">${escapeHtml(state.estText)}</div>
-            <img src="${escapeHtml(logoSrc)}" alt="Logo" class="w-14 h-14 mx-auto mt-1.5 object-contain bg-white p-1 shadow-md shape-${state.logoShape || "rounded"}" />
-          </div>
-          <button onclick="openQrModal()" title="QR Code" class="w-10 h-10 rounded-full c-card flex items-center justify-center shadow-lg transition hover:scale-105" style="color:var(--accent);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
-          </button>
-        </div>
-
-        <!-- Hero Identity -->
-        <section class="text-center pt-2 space-y-2">
-          <div class="text-[11px] font-bold tracking-[0.2em] uppercase c-accent">${escapeHtml(state.regNo)}</div>
-          <div class="text-xs opacity-90">${escapeHtml(state.tagline)}</div>
-          <div class="text-[11px] c-muted">${escapeHtml(state.sinceText)}</div>
-
-          <div class="pt-3 flex justify-center">${photoHtml}</div>
-
-          <h1 class="font-serif-display text-3xl font-bold pt-2">${escapeHtml(state.name)}</h1>
-          <p class="text-[11px] font-semibold tracking-[0.2em] uppercase c-accent">${escapeHtml(state.designation)}</p>
-          ${state.badgeText ? `<div class="inline-block px-4 py-1.5 rounded-full text-[11px] c-card opacity-95 mt-1">${escapeHtml(state.badgeText)}</div>` : ""}
-        </section>
-
-        <!-- Primary Action Grid (Crisp Inline SVG Icons) -->
-        <section class="grid grid-cols-4 gap-2.5">
-          <a href="tel:${escapeHtml(state.phone)}" class="c-card rounded-2xl py-3 flex flex-col items-center gap-1.5 text-[11px] font-medium transition hover:scale-[1.03]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>Call</span>
-          </a>
-          <a href="https://wa.me/${escapeHtml((state.whatsapp || "").replace(/\D/g, ""))}" target="_blank" rel="noopener" class="c-card rounded-2xl py-3 flex flex-col items-center gap-1.5 text-[11px] font-medium transition hover:scale-[1.03]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span>WhatsApp</span>
-          </a>
-          <a href="mailto:${escapeHtml(state.email)}" class="c-card rounded-2xl py-3 flex flex-col items-center gap-1.5 text-[11px] font-medium transition hover:scale-[1.03]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>Email</span>
-          </a>
-          <button onclick="openLocationPicker()" class="c-card rounded-2xl py-3 flex flex-col items-center gap-1.5 text-[11px] font-medium transition hover:scale-[1.03]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Maps</span>
-          </button>
-        </section>
-
-        <!-- Save & Share -->
-        <section class="grid grid-cols-2 gap-2.5">
-          <button onclick="saveVCard()" class="c-btn-primary py-3 rounded-xl text-xs font-bold shadow-lg transition hover:opacity-95">Save Contact</button>
-          <button onclick="shareCard()" class="c-card py-3 rounded-xl text-xs font-bold transition hover:opacity-95" style="color:var(--accent);">Share Card</button>
-        </section>
-
-        <!-- About -->
-        ${state.vis.about && state.about ? `
-          <section class="c-card rounded-2xl p-4 space-y-2">
-            <h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent">About & Clinical Philosophy</h2>
-            <p class="text-xs leading-relaxed opacity-90 whitespace-pre-line">${escapeHtml(state.about)}</p>
-          </section>` : ""}
-
-        <!-- Treatments -->
-        ${state.vis.treatments && (state.treatments || []).length ? `
-          <section class="c-card rounded-2xl p-4 space-y-2.5">
-            <h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent">Specializations & Treatments</h2>
-            <div class="flex flex-wrap gap-2">
-              ${state.treatments.map(t => `<span class="px-3 py-1.5 rounded-full text-[11px] border" style="background:var(--card-2); border-color:var(--border);">${escapeHtml(t)}</span>`).join("")}
-            </div>
-          </section>` : ""}
-
-        <!-- Multi-Clinic & Residence Locations -->
-        ${locationsHtml}
-
-        <!-- Custom Sections & Hyperlinks -->
-        ${customSectionsHtml}
-
-        <!-- Gallery -->
-        ${state.vis.gallery && (state.gallery || []).length ? `
-          <section class="c-card rounded-2xl p-4 space-y-2.5">
-            <h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent">Clinic Gallery</h2>
-            <div class="grid grid-cols-2 gap-2">
-              ${state.gallery.map(img => `<img src="${escapeHtml(img)}" class="w-full h-28 object-cover rounded-xl border" style="border-color:var(--border);" />`).join("")}
-            </div>
-          </section>` : ""}
-
-        <!-- Certificates / Awards -->
-        ${state.vis.certificates && (state.certificates || []).length ? `
-          <section class="c-card rounded-2xl p-4 space-y-2.5">
-            <h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent">Certificates & Awards</h2>
-            <div class="grid grid-cols-2 gap-2">
-              ${state.certificates.map(img => `<img src="${escapeHtml(img)}" class="w-full h-28 object-contain rounded-xl border bg-slate-900/40 p-1" style="border-color:var(--border);" />`).join("")}
-            </div>
-          </section>` : ""}
-
-        <!-- Before / After -->
-        ${state.vis.beforeAfter && state.beforeImg && state.afterImg ? `
-          <section class="c-card rounded-2xl p-4 space-y-2.5">
-            <h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent">Before & After</h2>
-            <div class="ba-container h-52 border" style="border-color:var(--border);" onmousemove="slideBA(event,this)" ontouchmove="slideBA(event,this)">
-              <img src="${escapeHtml(state.beforeImg)}" alt="Before" />
-              <div class="ba-after"><img src="${escapeHtml(state.afterImg)}" alt="After" /></div>
-              <div class="ba-handle"></div>
-            </div>
-            <p class="text-[10px] text-center c-muted">Slide across image to compare</p>
-          </section>` : ""}
-
-        <!-- Payments & Google Reviews -->
-        ${state.vis.payment && (state.upiId || state.googleReviewUrl) ? `
-          <section class="c-card rounded-2xl p-4 space-y-2.5">
-            <h2 class="text-[11px] font-bold tracking-[0.18em] uppercase c-accent">Payments & Reviews</h2>
-            <div class="flex flex-wrap gap-2">
-              ${state.upiId ? `<button onclick="copyText('${escapeHtml(state.upiId)}','UPI ID copied!')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold border" style="background:var(--card-2); border-color:var(--border); color:var(--accent);">Copy UPI: ${escapeHtml(state.upiId)}</button>` : ""}
-              ${state.googleReviewUrl ? `<a href="${escapeHtml(state.googleReviewUrl)}" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-3 rounded-xl text-xs font-bold c-btn-primary">⭐ Leave Google Review</a>` : ""}
-            </div>
-          </section>` : ""}
-
-        ${socialsHtml}
-
-        <footer class="text-center pt-4 pb-6 space-y-1">
-          <div class="text-[11px] font-semibold c-accent">${escapeHtml(state.clinicName)}</div>
-          <div class="text-[10px] c-muted">${escapeHtml(state.footerTagline)}</div>
-        </footer>
-      `;
-    }
-
-    function slideBA(e, el) {
-      const rect = el.getBoundingClientRect();
-      const x = ((e.touches ? e.touches[0].clientX : e.clientX) - rect.left) / rect.width;
-      const pct = Math.max(0, Math.min(100, x * 100));
-      el.querySelector(".ba-after").style.width = pct + "%";
-      el.querySelector(".ba-handle").style.left = pct + "%";
-    }
-
-    // ---- PIN-Protected Editor ----
-    function openEditor() {
-      showOverlay(`
-        <h3 class="font-serif-display text-lg mb-1" style="color:var(--accent);">Enter Admin PIN</h3>
-        <p class="text-[11px] text-slate-400 mb-3">Protected owner editing access</p>
-        <input id="pinInput" type="password" inputmode="numeric" maxlength="10" placeholder="Enter PIN" class="c-input text-center text-base tracking-widest mb-3" />
-        <div class="flex gap-2">
-          <button onclick="closeOverlay()" class="flex-1 py-2 rounded-xl text-xs bg-slate-800 text-slate-300">Cancel</button>
-          <button onclick="verifyPin()" class="flex-1 py-2 rounded-xl text-xs font-bold" style="background:var(--accent); color:#0b0f19;">Unlock</button>
-        </div>
-      `);
-      setTimeout(() => document.getElementById("pinInput")?.focus(), 100);
-    }
-
-    function verifyPin() {
-      const val = document.getElementById("pinInput")?.value || "";
-      if (val === String(state.adminPin || "2908")) {
-        closeOverlay();
-        renderEditor();
-        const m = document.getElementById("editorModal");
-        m.classList.remove("hidden");
-        m.classList.add("flex");
-      } else {
-        toast("Incorrect PIN!");
-      }
-    }
-
-    function closeEditor() {
-      const m = document.getElementById("editorModal");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    const TABS = ["Brand", "Locations", "Custom Blocks", "Media", "Payments & Socials", "Theme & Fonts", "Visibility"];
-
-    function renderEditor() {
-      document.getElementById("editorTabs").innerHTML = TABS.map(t => `
-        <button onclick="activeTab='${t}'; renderEditor()" class="px-3 py-1.5 rounded-full transition" style="${activeTab===t ? 'background:var(--accent); color:#0b0f19;' : 'background:#1e293b; color:#cbd5e1;'}">${t}</button>
-      `).join("");
-
-      const body = document.getElementById("editorBody");
-
-      if (activeTab === "Brand") {
-        body.innerHTML = `
-          <div><label class="text-slate-400">Clinic Name</label><input class="c-input mt-1" value="${escapeHtml(state.clinicName)}" oninput="state.clinicName=this.value"></div>
-          <div><label class="text-slate-400">Doctor Name (supports any language)</label><input class="c-input mt-1" value="${escapeHtml(state.name)}" oninput="state.name=this.value"></div>
-          <div><label class="text-slate-400">Designation</label><input class="c-input mt-1" value="${escapeHtml(state.designation)}" oninput="state.designation=this.value"></div>
-          <div><label class="text-slate-400">Tagline</label><input class="c-input mt-1" value="${escapeHtml(state.tagline)}" oninput="state.tagline=this.value"></div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="text-slate-400">Regn No.</label><input class="c-input mt-1" value="${escapeHtml(state.regNo)}" oninput="state.regNo=this.value"></div>
-            <div><label class="text-slate-400">Est. Text</label><input class="c-input mt-1" value="${escapeHtml(state.estText)}" oninput="state.estText=this.value"></div>
-          </div>
-          <div><label class="text-slate-400">Practicing Since Text</label><input class="c-input mt-1" value="${escapeHtml(state.sinceText)}" oninput="state.sinceText=this.value"></div>
-          <div><label class="text-slate-400">Badge Text</label><input class="c-input mt-1" value="${escapeHtml(state.badgeText)}" oninput="state.badgeText=this.value"></div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="text-slate-400">Phone</label><input class="c-input mt-1" value="${escapeHtml(state.phone)}" oninput="state.phone=this.value"></div>
-            <div><label class="text-slate-400">WhatsApp (with 91)</label><input class="c-input mt-1" value="${escapeHtml(state.whatsapp)}" oninput="state.whatsapp=this.value"></div>
-          </div>
-          <div><label class="text-slate-400">Email</label><input class="c-input mt-1" value="${escapeHtml(state.email)}" oninput="state.email=this.value"></div>
-          <div><label class="text-slate-400">About / Clinical Philosophy</label><textarea rows="4" class="c-input mt-1" oninput="state.about=this.value">${escapeHtml(state.about)}</textarea></div>
-          <div><label class="text-slate-400">Treatments (one per line)</label><textarea rows="4" class="c-input mt-1" oninput="state.treatments=this.value.split('\\n').map(x=>x.trim()).filter(Boolean)">${escapeHtml((state.treatments||[]).join("\n"))}</textarea></div>
-          <div><label class="text-slate-400">Footer Tagline</label><input class="c-input mt-1" value="${escapeHtml(state.footerTagline)}" oninput="state.footerTagline=this.value"></div>
-        `;
-      } else if (activeTab === "Locations") {
-        body.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-amber-300">Clinics (${state.clinics.length})</span>
-            <button onclick="state.clinics.push({id:'c'+Date.now(),label:'New Clinic',address:'',timings:'',phone:'',mapsUrl:''}); renderEditor();" class="px-3 py-1 rounded-full text-[11px] font-bold" style="background:var(--accent); color:#0b0f19;">+ Add Clinic</button>
-          </div>
-          ${state.clinics.map((c, idx) => `
-            <div class="p-3 rounded-xl border border-slate-700 bg-slate-900/60 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-semibold text-amber-300">Clinic #${idx+1}</span>
-                ${state.clinics.length > 1 ? `<button onclick="state.clinics.splice(${idx},1); renderEditor();" class="text-rose-400 text-[11px]">Remove</button>` : ""}
-              </div>
-              <input class="c-input" placeholder="Clinic Name (e.g. Adyar Branch)" value="${escapeHtml(c.label)}" oninput="state.clinics[${idx}].label=this.value">
-              <textarea rows="2" class="c-input" placeholder="Full Address" oninput="state.clinics[${idx}].address=this.value">${escapeHtml(c.address)}</textarea>
-              <input class="c-input" placeholder="Timings (e.g. Mon–Sat 10 AM – 8 PM)" value="${escapeHtml(c.timings)}" oninput="state.clinics[${idx}].timings=this.value">
-              <input class="c-input" placeholder="Google Maps Link (https://maps.google.com/...)" value="${escapeHtml(c.mapsUrl)}" oninput="state.clinics[${idx}].mapsUrl=this.value">
-            </div>
-          `).join("")}
-
-          <div class="p-3 rounded-xl border border-slate-700 bg-slate-900/60 space-y-2 mt-4">
-            <label class="flex items-center gap-2 font-bold text-amber-300">
-              <input type="checkbox" ${state.residence.enabled ? "checked" : ""} onchange="state.residence.enabled=this.checked; renderEditor();">
-              Include Residence Address & Location
-            </label>
-            ${state.residence.enabled ? `
-              <input class="c-input" placeholder="Label (e.g. Residence)" value="${escapeHtml(state.residence.label)}" oninput="state.residence.label=this.value">
-              <textarea rows="2" class="c-input" placeholder="Residence Address" oninput="state.residence.address=this.value">${escapeHtml(state.residence.address)}</textarea>
-              <input class="c-input" placeholder="Google Maps Link" value="${escapeHtml(state.residence.mapsUrl)}" oninput="state.residence.mapsUrl=this.value">
-            ` : ""}
-          </div>
-        `;
-      } else if (activeTab === "Custom Blocks") {
-        body.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-amber-300">Custom Headings, Fields & Hyperlinks</span>
-            <button onclick="state.customSections.push({heading:'New Heading',body:'',linkLabel:'',linkUrl:''}); renderEditor();" class="px-3 py-1 rounded-full text-[11px] font-bold" style="background:var(--accent); color:#0b0f19;">+ Add Block</button>
-          </div>
-          ${(state.customSections||[]).map((cs, idx) => `
-            <div class="p-3 rounded-xl border border-slate-700 bg-slate-900/60 space-y-2">
-              <div class="flex justify-between">
-                <span class="font-semibold text-amber-300">Block #${idx+1}</span>
-                <button onclick="state.customSections.splice(${idx},1); renderEditor();" class="text-rose-400 text-[11px]">Delete</button>
-              </div>
-              <input class="c-input" placeholder="Heading (e.g. Awards / Blog / Appointment)" value="${escapeHtml(cs.heading)}" oninput="state.customSections[${idx}].heading=this.value">
-              <textarea rows="3" class="c-input" placeholder="Text / Details (multi-language supported)" oninput="state.customSections[${idx}].body=this.value">${escapeHtml(cs.body)}</textarea>
-              <input class="c-input" placeholder="Hyperlink Button Text (optional)" value="${escapeHtml(cs.linkLabel)}" oninput="state.customSections[${idx}].linkLabel=this.value">
-              <input class="c-input" placeholder="https://... (URL to open)" value="${escapeHtml(cs.linkUrl)}" oninput="state.customSections[${idx}].linkUrl=this.value">
-            </div>
-          `).join("")}
-        `;
-      } else if (activeTab === "Media") {
-        body.innerHTML = `
-          <div class="space-y-2">
-            <label class="font-bold text-amber-300">Clinic Logo (auto-compressed)</label>
-            <input type="file" accept="image/*" class="c-input" onchange="readImage(this.files[0], d=>{state.logoUrl=d; render(); toast('Logo updated! Tap Save & Sync');}, 320, 0.8)">
-            <label class="text-slate-400">Logo Shape (28 options)</label>
-            <select class="c-input" onchange="state.logoShape=this.value; render();">
-              ${SHAPES.map(s => `<option value="${s}" ${state.logoShape===s?"selected":""}>${s}</option>`).join("")}
-            </select>
-          </div>
-          <div class="space-y-2 pt-2 border-t border-slate-800">
-            <label class="font-bold text-amber-300">Doctor Photo (auto-compressed)</label>
-            <input type="file" accept="image/*" class="c-input" onchange="readImage(this.files[0], d=>{state.photoUrl=d; render(); toast('Photo loaded! Tap Save & Sync');})">
-            <label class="text-slate-400">Photo Shape (28 options)</label>
-            <select class="c-input" onchange="state.photoShape=this.value; render();">
-              ${SHAPES.map(s => `<option value="${s}" ${state.photoShape===s?"selected":""}>${s}</option>`).join("")}
-            </select>
-          </div>
-          <div class="space-y-2 pt-2 border-t border-slate-800">
-            <label class="font-bold text-amber-300">Rich Preview / WhatsApp Share Image</label>
-            <p class="text-[10px] text-slate-400">Shown when you share your link on WhatsApp/Telegram</p>
-            <input type="file" accept="image/*" class="c-input" onchange="readImage(this.files[0], d=>{state.ogImageData=d; renderEditor(); toast('Preview image set! Tap Save & Sync');}, 600, 0.72)">
-            ${state.ogImageData ? `<div class="flex items-center gap-2"><img src="${escapeHtml(state.ogImageData)}" class="w-16 h-16 object-cover rounded-lg border border-slate-700" /><button onclick="state.ogImageData=''; renderEditor();" class="text-rose-400 text-[11px]">Remove</button></div>` : ""}
-          </div>
-          <div class="space-y-2 pt-2 border-t border-slate-800">
-            <label class="font-bold text-amber-300">Before / After Images</label>
-            <input type="file" accept="image/*" class="c-input" onchange="readImage(this.files[0], d=>{state.beforeImg=d; render(); toast('Before image added!');}, 700)">
-            <input type="file" accept="image/*" class="c-input" onchange="readImage(this.files[0], d=>{state.afterImg=d; render(); toast('After image added!');}, 700)">
-          </div>
-          <div class="space-y-2 pt-2 border-t border-slate-800">
-            <label class="font-bold text-amber-300">Clinic Gallery Photos (auto-compressed)</label>
-            <input type="file" accept="image/*" class="c-input" onchange="if(this.files[0]){readImage(this.files[0], d=>{state.gallery.push(d); render(); renderEditor(); toast('Gallery photo added!');}, 650, 0.72);}">
-            <div class="grid grid-cols-3 gap-2 mt-1">
-              ${(state.gallery||[]).map((img, i) => `
-                <div class="relative">
-                  <img src="${escapeHtml(img)}" class="w-full h-16 object-cover rounded-lg border border-slate-700" />
-                  <button onclick="state.gallery.splice(${i},1); render(); renderEditor();" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold">×</button>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-          <div class="space-y-2 pt-2 border-t border-slate-800">
-            <label class="font-bold text-amber-300">Certificates & Awards (auto-compressed)</label>
-            <input type="file" accept="image/*" class="c-input" onchange="if(this.files[0]){readImage(this.files[0], d=>{state.certificates.push(d); render(); renderEditor(); toast('Certificate added!');}, 700, 0.72);}">
-            <div class="grid grid-cols-3 gap-2 mt-1">
-              ${(state.certificates||[]).map((img, i) => `
-                <div class="relative">
-                  <img src="${escapeHtml(img)}" class="w-full h-16 object-contain rounded-lg border border-slate-700 bg-slate-900" />
-                  <button onclick="state.certificates.splice(${i},1); render(); renderEditor();" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold">×</button>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `;
-      } else if (activeTab === "Payments & Socials") {
-        body.innerHTML = `
-          <div><label class="text-slate-400">UPI ID</label><input class="c-input mt-1" value="${escapeHtml(state.upiId)}" oninput="state.upiId=this.value"></div>
-          <div><label class="text-slate-400">Google Review URL</label><input class="c-input mt-1" value="${escapeHtml(state.googleReviewUrl)}" oninput="state.googleReviewUrl=this.value"></div>
-          ${["instagram","facebook","linkedin","youtube","website"].map(k => `
-            <div><label class="text-slate-400 capitalize">${k} URL</label><input class="c-input mt-1" value="${escapeHtml((state.socials||{})[k]||"")}" oninput="state.socials['${k}']=this.value"></div>
-          `).join("")}
-        `;
-      } else if (activeTab === "Theme & Fonts") {
-        body.innerHTML = `
-          <div>
-            <label class="font-bold text-amber-300">Color Theme / Palette</label>
-            <div class="grid grid-cols-2 gap-2 mt-2">
-              ${Object.entries(THEMES).map(([key, t]) => `
-                <button onclick="state.theme='${key}'; render(); renderEditor();" class="p-2.5 rounded-xl border text-left flex items-center gap-2 transition" style="background:${t.card}; border-color:${state.theme===key ? t.accent : 'rgba(148,163,184,0.2)'}; color:${t.text};">
-                  <span class="w-4 h-4 rounded-full shrink-0" style="background:${t.accent};"></span>
-                  <span class="text-[11px] font-semibold truncate">${t.name}</span>
-                </button>
-              `).join("")}
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
-            <div>
-              <label class="text-slate-400">Heading / Name Color</label>
-              <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customHeadingColor || state.customTextColor || (THEMES[state.theme]||THEMES.obsidian).text}" oninput="state.customHeadingColor=this.value; render();">
-            </div>
-            <div>
-              <label class="text-slate-400">Accent / Labels Color</label>
-              <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customAccentColor || (THEMES[state.theme]||THEMES.obsidian).accent}" oninput="state.customAccentColor=this.value; render();">
-            </div>
-            <div>
-              <label class="text-slate-400">Body Text Color</label>
-              <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customTextColor || (THEMES[state.theme]||THEMES.obsidian).text}" oninput="state.customTextColor=this.value; render();">
-            </div>
-            <div>
-              <label class="text-slate-400">Subtitles / Muted Color</label>
-              <input type="color" class="c-input h-10 mt-1 p-1" value="${state.customMutedColor || (THEMES[state.theme]||THEMES.obsidian).muted}" oninput="state.customMutedColor=this.value; render();">
-            </div>
-          </div>
-          <button onclick="state.customTextColor=''; state.customAccentColor=''; state.customHeadingColor=''; state.customMutedColor=''; render(); renderEditor();" class="text-[11px] underline text-slate-400">Reset all custom colors to theme defaults</button>
-          <div>
-            <label class="text-slate-400">Heading Font</label>
-            <select class="c-input mt-1" onchange="state.headingFont=this.value; render();">
-              ${HEADING_FONTS.map(f => `<option value="${escapeHtml(f.value)}" ${state.headingFont===f.value?"selected":""}>${f.label}</option>`).join("")}
-            </select>
-          </div>
-          <div>
-            <label class="text-slate-400">Body Font (Multi-Language Support)</label>
-            <select class="c-input mt-1" onchange="state.bodyFont=this.value; render();">
-              ${BODY_FONTS.map(f => `<option value="${escapeHtml(f.value)}" ${state.bodyFont===f.value?"selected":""}>${f.label}</option>`).join("")}
-            </select>
-          </div>
-          <div>
-            <label class="text-slate-400">Font Size Scale (${Math.round((state.fontScale||1)*100)}%)</label>
-            <input type="range" min="0.85" max="1.25" step="0.05" value="${state.fontScale||1}" class="w-full mt-1" oninput="state.fontScale=parseFloat(this.value); render(); renderEditor();">
-          </div>
-          <div class="pt-3 border-t border-slate-800">
-            <label class="font-bold text-amber-300">Change Admin PIN</label>
-            <input class="c-input mt-1" type="text" maxlength="10" value="${escapeHtml(state.adminPin || "2908")}" oninput="state.adminPin=this.value">
-            <p class="text-[10px] text-slate-400 mt-1">Default PIN is 2908. Change anytime and tap Save & Sync.</p>
-          </div>
-        `;
-      } else if (activeTab === "Visibility") {
-        body.innerHTML = Object.keys(state.vis).map(k => `
-          <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 capitalize">
-            <span>Show ${k.replace(/([A-Z])/g, " $1")}</span>
-            <input type="checkbox" ${state.vis[k] ? "checked" : ""} onchange="state.vis['${k}']=this.checked; render();">
-          </label>
-        `).join("");
-      }
-    }
-
-    async function saveAndSync() {
-      saveLocal();
-      render();
-      if (db) {
-        try {
-          const payloadSize = new Blob([JSON.stringify(state)]).size;
-          if (payloadSize > 950000) {
-            toast(`Too large (${Math.round(payloadSize/1024)} KB). Remove 1-2 gallery photos.`);
-            return;
-          }
-          await db.collection("cards").doc("drsksreekanth").set(state);
-          toast("✅ Saved & synced to cloud!");
-        } catch (err) {
-          console.error("Cloud sync failed:", err);
-          toast("Sync error: " + (err.code || err.message || "Check Firebase rules"));
-        }
-      } else {
-        toast("Saved locally! (Firebase offline)");
-      }
-    }
-
-    function resetToDefaults() {
-      if (confirm("Reset card design back to defaults?")) {
-        state = JSON.parse(JSON.stringify(defaultState));
-        saveLocal();
-        render();
-        renderEditor();
-        toast("Reset complete");
-      }
-    }
-
-    // Only show Edit Card button on the owner URL (?admin=1)
-    if (IS_ADMIN_MODE) {
-      const eb = document.getElementById("editBtn");
-      eb.classList.remove("hidden");
-      eb.classList.add("flex");
-    }
-
+    subscribeCard(activeCardId);
     render();
-    if (db) {
-      db.collection("cards").doc("drsksreekanth").onSnapshot(doc => {
-        if (doc.exists) {
-          state = mergeState(doc.data());
-          saveLocal();
-          render();
-        }
-      }, err => console.warn("Sync listener:", err));
-    }
   </script>
 </body>
 </html>
