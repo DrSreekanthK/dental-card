@@ -4,17 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. S. K. Sreekanth Dental Clinic</title>
+  <meta name="description" content="Senior Consultant Dental Surgeon • Multidisciplinary & Cosmetic Dentistry • Raja Annamalaipuram, Chennai" />
+  <meta name="theme-color" content="#071912" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icon.png?v=4" />
   <link rel="apple-touch-icon" href="/icon.png?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;700&family=Merriweather:wght@700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph / WhatsApp Rich Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dr. S. K. Sreekanth Dental Clinic" />
+  <meta property="og:description" content="Senior Consultant Dental Surgeon • Multidisciplinary & Cosmetic Dentistry • Regn. No. 2908 • Chennai" />
+  <meta property="og:url" content="https://doctorsreek.vercel.app/?card=drsksreekanth" />
   <meta id="og-image-meta" property="og:image" content="https://doctorsreek.vercel.app/og-image.png?card=drsksreekanth" />
   <meta id="og-secure-meta" property="og:image:secure_url" content="https://doctorsreek.vercel.app/og-image.png?card=drsksreekanth" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dr. S. K. Sreekanth Dental Clinic" />
+  <meta name="twitter:description" content="Senior Consultant Dental Surgeon • Multidisciplinary & Cosmetic Dentistry • Chennai" />
+  <meta name="twitter:image" content="https://doctorsreek.vercel.app/og-image.png?card=drsksreekanth" />
+
   <style>
     :root {
       --bg: #071912;
@@ -122,7 +135,6 @@
     .empty { font-size: 13px; color: var(--muted); opacity: 0.88; }
     .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; opacity: 0.92; }
 
-    /* Always-visible discreet admin trigger + FAB */
     #edit-fab {
       position: fixed; right: 16px; bottom: 16px; z-index: 60;
       display: inline-flex; align-items: center; gap: 6px;
@@ -299,7 +311,7 @@
           <label>Footer Tagline</label><input id="inp-footer" />
           <div class="grid-2">
             <div><label>Stat 1 (Value | Label)</label><input id="inp-stat1" placeholder="31+ | Years Exp." /></div>
-            <div><label>Stat 2 (Value | Label)</label><input id="inp-stat2" placeholder="1995 | Established" /></div>
+            <div><label>Stat 2 (Value | Label)</label><input id="inp-stat2" placeholder="1995 | Since" /></div>
           </div>
           <label>Stat 3 (Value | Label)</label><input id="inp-stat3" placeholder="2908 | Regn. No." />
         </div>
@@ -499,6 +511,23 @@
     let unsubscribe = null;
     let dirtyLocal = false;
 
+    const DEFAULT_STATS = ["31+ | Years Exp.", "1995 | Since", "2908 | Regn. No."];
+
+    const normalizeStat = (item, fallback) => {
+      if (typeof item === "string") {
+        const s = item.trim();
+        return (s && s !== "[object Object]") ? s : fallback;
+      }
+      if (item && typeof item === "object") {
+        const val = String(item.value ?? item.val ?? item.number ?? item.num ?? "").trim();
+        const lbl = String(item.label ?? item.lbl ?? item.title ?? item.name ?? "").trim();
+        if (val || lbl) return lbl ? `${val} | ${lbl}` : val;
+      }
+      return fallback;
+    };
+
+    const normalizeStats = (arr) => [0, 1, 2].map((i) => normalizeStat(Array.isArray(arr) ? arr[i] : null, DEFAULT_STATS[i]));
+
     const defaultLocations = () => ([
       { name: "Dr. S. K. Sreekanth Dental Clinic", addr: "123/94, Santhome High Road, R.A. Puram, Chennai 600028 • Mon–Sat", mapUrl: "https://maps.google.com/?q=123/94,+Santhome+High+Road,+Chennai+600028" },
       { name: "Residence (Coronet Star Apartments)", addr: "Robertson Lane, Mandaveli, Chennai", mapUrl: "https://maps.google.com/?q=Robertson+Lane,+Mandaveli,+Chennai" }
@@ -512,7 +541,7 @@
       phone: "9381993739",
       email: "drsreek@gmail.com",
       footerTagline: "Excellence in Multidisciplinary & Cosmetic Dentistry • Chennai",
-      stats: ["31+ | Years Exp.", "1995 | Established", "2908 | Regn. No."],
+      stats: [...DEFAULT_STATS],
       logoUrl: "/icon.png?v=4",
       logoShape: "shape-squircle",
       photoUrl: "/icon.png?v=4",
@@ -595,6 +624,7 @@
     };
 
     const render = () => {
+      state.stats = normalizeStats(state.stats);
       applyThemeVars();
       document.getElementById("card-id-label").textContent = `Card ID: ${activeCardId}`;
       const logo = document.getElementById("view-logo");
@@ -613,7 +643,7 @@
 
       const statsEl = document.getElementById("view-stats");
       statsEl.innerHTML = "";
-      (state.stats || []).forEach((s) => {
+      state.stats.forEach((s) => {
         const [val, lbl] = String(s || "").split("|").map((x) => x.trim());
         const d = document.createElement("div");
         d.className = "stat-box";
@@ -762,6 +792,7 @@
     };
 
     const hydrateEditor = () => {
+      state.stats = normalizeStats(state.stats);
       document.getElementById("inp-card-id").value = activeCardId;
       document.getElementById("inp-pin").value = state.pin || "2908";
       document.getElementById("inp-name").value = state.name || "";
@@ -770,9 +801,9 @@
       document.getElementById("inp-phone").value = state.phone || "";
       document.getElementById("inp-email").value = state.email || "";
       document.getElementById("inp-footer").value = state.footerTagline || "";
-      document.getElementById("inp-stat1").value = state.stats?.[0] || "";
-      document.getElementById("inp-stat2").value = state.stats?.[1] || "";
-      document.getElementById("inp-stat3").value = state.stats?.[2] || "";
+      document.getElementById("inp-stat1").value = state.stats[0];
+      document.getElementById("inp-stat2").value = state.stats[1];
+      document.getElementById("inp-stat3").value = state.stats[2];
       document.getElementById("inp-logo-shape").value = state.logoShape || "shape-squircle";
       document.getElementById("inp-photo-shape").value = state.photoShape || "shape-squircle";
       document.getElementById("inp-bg").value = state.bg || "#071912";
@@ -807,11 +838,11 @@
         phone: document.getElementById("inp-phone").value.trim(),
         email: document.getElementById("inp-email").value.trim(),
         footerTagline: document.getElementById("inp-footer").value.trim(),
-        stats: [
+        stats: normalizeStats([
           document.getElementById("inp-stat1").value.trim(),
           document.getElementById("inp-stat2").value.trim(),
           document.getElementById("inp-stat3").value.trim()
-        ],
+        ]),
         logoShape: document.getElementById("inp-logo-shape").value,
         photoShape: document.getElementById("inp-photo-shape").value,
         bg: document.getElementById("inp-bg").value,
@@ -865,10 +896,15 @@
     const subscribeCard = (cardId) => {
       if (unsubscribe) unsubscribe();
       const draft = loadDraft(cardId);
-      if (draft) { state = { ...defaultState(), ...draft }; render(); }
+      if (draft) {
+        state = { ...defaultState(), ...draft };
+        state.stats = normalizeStats(state.stats);
+        render();
+      }
       unsubscribe = onSnapshot(doc(db, "cards", cardId), (snap) => {
         if (snap.exists() && !dirtyLocal) {
           state = { ...defaultState(), ...snap.data() };
+          state.stats = normalizeStats(state.stats);
           saveDraft(cardId, state);
           render();
           if (document.getElementById("editor-drawer").classList.contains("open")) hydrateEditor();
@@ -955,6 +991,7 @@
       const f = e.target.files?.[0]; if (!f) return;
       try {
         state = { ...defaultState(), ...JSON.parse(await f.text()) };
+        state.stats = normalizeStats(state.stats);
         dirtyLocal = true; saveDraft(activeCardId, state); hydrateEditor(); render();
         setStatus("JSON backup imported.");
       } catch (err) { setStatus(`Invalid JSON: ${err.message}`); }
@@ -1015,7 +1052,11 @@
       }
       try {
         const snap = await getDoc(doc(db, "cards", activeCardId));
-        if (snap.exists() && !dirtyLocal) { state = { ...defaultState(), ...snap.data() }; saveDraft(activeCardId, state); }
+        if (snap.exists() && !dirtyLocal) {
+          state = { ...defaultState(), ...snap.data() };
+          state.stats = normalizeStats(state.stats);
+          saveDraft(activeCardId, state);
+        }
       } catch {}
       hydrateEditor(); render();
       document.getElementById("editor-drawer").classList.add("open");
