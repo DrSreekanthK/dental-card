@@ -1,35 +1,41 @@
-```javascript
+import { initializeApp, getApps } from "firebase/app";
+import { getFirestore, doc, getDoc } from "firebase/firestore";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDUXlSiIWo7_X1PCcDQ7oVyfX_myCF6ws8",
+  authDomain: "dr-sreekanth-dental-clinic.firebaseapp.com",
+  projectId: "dr-sreekanth-dental-clinic",
+  storageBucket: "dr-sreekanth-dental-clinic.firebasestorage.app",
+  messagingSenderId: "151035902747",
+  appId: "1:151035902747:web:ad6685993fc10fd21071be"
+};
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 export default async function handler(req, res) {
+  const cardId = String(req.query?.card || "drsksreekanth").trim() || "drsksreekanth";
+  res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+
   try {
-    const projectId = "dr-sreekanth-dental-clinic";
-    const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/cards/drsksreekanth`;
-    const response = await fetch(url, { cache: "no-store" });
-    const data = await response.json();
+    const snap = await getDoc(doc(db, "cards", cardId));
+    const data = snap.exists() ? snap.data() : {};
+    const raw = data.ogImageData || data.photoUrl || data.logoUrl || "";
 
-    const ogImageData =
-      data?.fields?.ogImageData?.stringValue ||
-      data?.fields?.photoUrl?.stringValue ||
-      data?.fields?.logoUrl?.stringValue ||
-      "";
-
-    // If a base64 image was uploaded inside the app editor, serve it directly to WhatsApp/Telegram
-    if (ogImageData.startsWith("data:image/")) {
-      const match = ogImageData.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
-      if (match) {
-        const mimeType = match[1];
-        const buffer = Buffer.from(match[2], "base64");
-        res.setHeader("Content-Type", mimeType);
-        res.setHeader("Content-Length", buffer.length);
-        res.setHeader("Cache-Control", "public, max-age=0, s-maxage=0, must-revalidate");
-        return res.status(200).send(buffer);
-      }
+    if (raw.startsWith("data:image/")) {
+      const [meta, base64] = raw.split(",");
+      const mime = meta.match(/data:(image\/[a-zA-Z0-9+.-]+);base64/)?.[1] || "image/jpeg";
+      const buf = Buffer.from(base64, "base64");
+      res.setHeader("Content-Type", mime);
+      return res.status(200).send(buf);
     }
 
-    // Fallback to the static icon.png in the repository
-    res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
-    return res.redirect(302, "https://doctorsreek.vercel.app/icon.png");
+    if (raw.startsWith("http://") || raw.startsWith("https://")) {
+      return res.redirect(302, raw);
+    }
   } catch (err) {
-    return res.redirect(302, "https://doctorsreek.vercel.app/icon.png");
+    console.error("og-image error:", err);
   }
+
+  return res.redirect(302, "/icon.png?v=3");
 }
-```
