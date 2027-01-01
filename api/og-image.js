@@ -1,3 +1,4 @@
+```javascript
 export default async function handler(req, res) {
   try {
     const projectId = "dr-sreekanth-dental-clinic";
@@ -31,3 +32,4 @@ export default async function handler(req, res) {
     return res.redirect(302, "https://doctorsreek.vercel.app/icon.png");
   }
 }
+```
