@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. S. K. Sreekanth Dental Clinic</title>
   <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.png?v=4" />
+  <link rel="apple-touch-icon" href="/icon.png?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@500;700&family=Merriweather:wght@700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -60,14 +62,14 @@
     }
     .hero { text-align: center; margin-top: 14px; }
     .logo-img {
-      width: 74px; height: 74px; object-fit: contain;
+      width: 76px; height: 76px; object-fit: contain;
       background: rgba(255,255,255,0.94); padding: 6px; margin: 0 auto 12px; display: block;
       border: 1px solid var(--border);
     }
     .avatar {
-      width: 128px; height: 128px; object-fit: cover;
+      width: 132px; height: 132px; object-fit: cover; object-position: center top;
       border: 3px solid var(--accent); background: rgba(255,255,255,0.06);
-      transition: transform 0.2s ease;
+      display: block; margin: 0 auto;
     }
     .shape-squircle { border-radius: 28px !important; }
     .shape-circle { border-radius: 999px !important; }
@@ -76,7 +78,7 @@
     .shape-leaf { border-radius: 4px 48px 4px 48px !important; }
     .shape-shield { border-radius: 16px 16px 64px 64px !important; }
     .shape-hex { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%); border-radius: 0 !important; }
-    .shape-square { border-radius: 10px !important; }
+    .shape-square { border-radius: 12px !important; }
 
     .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 10px; }
     .btn {
@@ -100,7 +102,7 @@
       color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
     }
     .tab-btn.active { background: var(--accent); color: #052e16; border-color: transparent; }
-    .tab-panel { display: none; padding-top: 8px; border-top: 1px solid var(--border); }
+    .tab-panel { display: none; padding-top: 10px; border-top: 1px solid var(--border); }
     .tab-panel.active { display: block; }
     .section-label { color: var(--label-color); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
@@ -120,15 +122,16 @@
     .empty { font-size: 13px; color: var(--muted); opacity: 0.88; }
     .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; opacity: 0.92; }
 
-    /* Edit FAB docked cleanly at bottom-right */
+    /* Always-visible discreet admin trigger + FAB */
     #edit-fab {
       position: fixed; right: 16px; bottom: 16px; z-index: 60;
-      display: none; padding: 12px 18px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 12px 18px; border-radius: 999px;
       background: var(--accent); color: #052e16; font-weight: 700; border: none; cursor: pointer;
       box-shadow: 0 12px 28px rgba(0,0,0,0.45);
     }
+    #edit-fab.visitor-subtle { opacity: 0.72; padding: 10px 14px; font-size: 12px; }
 
-    /* Full-featured Editor Drawer */
     .drawer {
       position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 120;
       display: none; align-items: center; justify-content: center; padding: 10px;
@@ -187,22 +190,10 @@
     </div>
 
     <div class="actions">
-      <a id="btn-call" class="btn" href="#">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.81.37 1.6.73 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.36 1.53.61 2.34.73A2 2 0 0 1 22 16.92z"/></svg>
-        Call
-      </a>
-      <a id="btn-wa" class="btn" href="#" target="_blank" rel="noopener">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        WhatsApp
-      </a>
-      <a id="btn-email" class="btn" href="#">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        Email
-      </a>
-      <button id="btn-map" class="btn" type="button">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Maps
-      </button>
+      <a id="btn-call" class="btn" href="#">Call</a>
+      <a id="btn-wa" class="btn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="btn-email" class="btn" href="#">Email</a>
+      <button id="btn-map" class="btn" type="button">Maps</button>
     </div>
 
     <div class="cta-row">
@@ -221,51 +212,53 @@
       <button class="tab-btn" data-tab="more">More</button>
     </nav>
 
-    <section class="tab-panel active" id="panel-about">
-      <div class="section-label">About &amp; Philosophy</div>
-      <p id="view-about" class="empty" style="margin:0 0 12px;line-height:1.55;"></p>
-      <div class="stats-grid" id="view-stats"></div>
-    </section>
+    <div id="card-panels">
+      <section class="tab-panel active" id="panel-about">
+        <div class="section-label">About &amp; Philosophy</div>
+        <p id="view-about" class="empty" style="margin:0 0 12px;line-height:1.55;"></p>
+        <div class="stats-grid" id="view-stats"></div>
+      </section>
 
-    <section class="tab-panel" id="panel-treatments">
-      <div class="section-label">Specializations &amp; Treatments</div>
-      <div id="view-treatments" class="chips"></div>
-    </section>
+      <section class="tab-panel" id="panel-treatments">
+        <div class="section-label">Specializations &amp; Treatments</div>
+        <div id="view-treatments" class="chips"></div>
+      </section>
 
-    <section class="tab-panel" id="panel-locations">
-      <div class="section-label">Clinics &amp; Locations</div>
-      <div id="view-locations"></div>
-    </section>
+      <section class="tab-panel" id="panel-locations">
+        <div class="section-label">Clinics &amp; Locations</div>
+        <div id="view-locations"></div>
+      </section>
 
-    <section class="tab-panel" id="panel-gallery">
-      <div class="section-label">Clinic Gallery</div>
-      <div id="view-gallery" class="grid-2"></div>
-    </section>
+      <section class="tab-panel" id="panel-gallery">
+        <div class="section-label">Clinic Gallery</div>
+        <div id="view-gallery" class="grid-2"></div>
+      </section>
 
-    <section class="tab-panel" id="panel-certs">
-      <div class="section-label">Certificates &amp; Awards</div>
-      <div id="view-certs" class="grid-2"></div>
-    </section>
+      <section class="tab-panel" id="panel-certs">
+        <div class="section-label">Certificates &amp; Awards</div>
+        <div id="view-certs" class="grid-2"></div>
+      </section>
 
-    <section class="tab-panel" id="panel-reviews">
-      <div class="section-label">Patient Testimonials &amp; Payment</div>
-      <div id="view-testimonials"></div>
-      <div class="cta-row">
-        <a id="link-review" class="btn btn-primary" href="#" target="_blank" rel="noopener">Google Review</a>
-        <button id="btn-upi" class="btn" type="button">Copy UPI ID</button>
-      </div>
-    </section>
+      <section class="tab-panel" id="panel-reviews">
+        <div class="section-label">Patient Testimonials &amp; Payment</div>
+        <div id="view-testimonials"></div>
+        <div class="cta-row">
+          <a id="link-review" class="btn btn-primary" href="#" target="_blank" rel="noopener">Google Review</a>
+          <button id="btn-upi" class="btn" type="button">Copy UPI ID</button>
+        </div>
+      </section>
 
-    <section class="tab-panel" id="panel-more">
-      <div class="section-label">Custom Sections &amp; Links</div>
-      <div id="view-custom"></div>
-      <div class="section-label" style="margin-top:12px;">Quick Social / Web Links</div>
-      <div id="view-links" class="chips" style="margin-bottom:12px;"></div>
-      <div class="item-card">
-        <div class="empty" style="margin-bottom:8px;">Rich Preview Image (WhatsApp / Telegram / Social)</div>
-        <img id="view-og" class="thumb" style="height:170px;" alt="Rich Preview" />
-      </div>
-    </section>
+      <section class="tab-panel" id="panel-more">
+        <div class="section-label">Custom Sections &amp; Links</div>
+        <div id="view-custom"></div>
+        <div class="section-label" style="margin-top:12px;">Quick Social / Web Links</div>
+        <div id="view-links" class="chips" style="margin-bottom:12px;"></div>
+        <div class="item-card">
+          <div class="empty" style="margin-bottom:8px;">Rich Preview Image (WhatsApp / Telegram / Social)</div>
+          <img id="view-og" class="thumb" style="height:170px;" alt="Rich Preview" />
+        </div>
+      </section>
+    </div>
 
     <div class="footer-note" id="view-footer"></div>
   </main>
@@ -290,159 +283,155 @@
         <button class="tab-btn" data-etab="backup">Export/Import</button>
       </nav>
 
-      <!-- Brand & ID -->
-      <div class="tab-panel active" id="epanel-brand">
-        <div class="grid-2">
-          <div><label>Card ID (locks Firestore doc)</label><input id="inp-card-id" /></div>
-          <div><label>Admin PIN</label><input id="inp-pin" /></div>
-        </div>
-        <label>Doctor / Brand Name</label><input id="inp-name" />
-        <label>Role / Designation</label><input id="inp-role" />
-        <label>Practicing Since / Badge</label><input id="inp-since" />
-        <div class="grid-2">
-          <div><label>Phone / WhatsApp</label><input id="inp-phone" /></div>
-          <div><label>Email</label><input id="inp-email" /></div>
-        </div>
-        <label>Footer Tagline</label><input id="inp-footer" />
-        <div class="grid-2">
-          <div><label>Stat 1 (Value | Label)</label><input id="inp-stat1" placeholder="31+ | Years Exp." /></div>
-          <div><label>Stat 2 (Value | Label)</label><input id="inp-stat2" placeholder="1995 | Established" /></div>
-        </div>
-        <label>Stat 3 (Value | Label)</label><input id="inp-stat3" placeholder="2908 | Regn. No." />
-      </div>
-
-      <!-- Themes (20 built-in + custom saved + Randomize) -->
-      <div class="tab-panel" id="epanel-themes">
-        <div class="cta-row">
-          <button class="btn btn-primary" id="btn-random-theme" type="button">Generate Random Theme</button>
-          <button class="btn" id="btn-save-custom-theme" type="button">Save Current as My Theme</button>
-        </div>
-        <label>20 Built-In Designer Themes</label>
-        <div class="theme-grid" id="builtin-themes"></div>
-        <label style="margin-top:14px;">Your Saved Custom Themes (Unlimited)</label>
-        <div class="theme-grid" id="custom-themes"></div>
-      </div>
-
-      <!-- Full Colors & Fonts -->
-      <div class="tab-panel" id="epanel-fonts">
-        <div class="grid-2">
-          <div><label>Background Color</label><input type="color" id="inp-bg" /></div>
-          <div><label>Card Panel Color</label><input type="color" id="inp-panel" /></div>
-          <div><label>Heading Text Color</label><input type="color" id="inp-hcolor" /></div>
-          <div><label>Section Label Color</label><input type="color" id="inp-lcolor" /></div>
-          <div><label>Body Text Color</label><input type="color" id="inp-text" /></div>
-          <div><label>Muted / Subtitle Color</label><input type="color" id="inp-muted" /></div>
-          <div><label>Accent / Button Color</label><input type="color" id="inp-accent" /></div>
-          <div><label>Card Corner Radius (px)</label><input type="range" id="inp-radius" min="8" max="36" value="22" /></div>
-        </div>
-        <label>Heading Font</label>
-        <select id="inp-hfont">
-          <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond (Luxury Serif)</option>
-          <option value="'Playfair Display', Georgia, serif">Playfair Display (Editorial)</option>
-          <option value="'Merriweather', Georgia, serif">Merriweather (Classic)</option>
-          <option value="'Lora', Georgia, serif">Lora (Elegant Serif)</option>
-          <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern)</option>
-          <option value="'Poppins', sans-serif">Poppins (Geometric)</option>
-          <option value="'Roboto', sans-serif">Roboto (Clean)</option>
-        </select>
-        <label>Body &amp; Multi-Language Font</label>
-        <select id="inp-bfont">
-          <option value="'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif">English + Tamil</option>
-          <option value="'Poppins', 'Noto Sans Tamil', sans-serif">Poppins + Tamil</option>
-          <option value="'Noto Sans Tamil', sans-serif">Tamil (Noto Sans Tamil)</option>
-          <option value="'Noto Sans Devanagari', sans-serif">Hindi (Devanagari)</option>
-          <option value="'Noto Sans Telugu', sans-serif">Telugu</option>
-          <option value="'Noto Sans Malayalam', sans-serif">Malayalam</option>
-          <option value="'Roboto', sans-serif">Roboto (Clean Sans)</option>
-        </select>
-        <label>Global Text Size (<span id="font-scale-val">100%</span>)</label>
-        <input type="range" id="inp-fscale" min="0.85" max="1.25" step="0.05" value="1" />
-      </div>
-
-      <!-- Media & OG -->
-      <div class="tab-panel" id="epanel-media">
-        <div class="grid-2">
-          <div>
-            <label>Clinic Logo</label><input type="file" id="file-logo" accept="image/*" />
-            <label>Logo Shape</label>
-            <select id="inp-logo-shape">
-              <option value="shape-squircle">Squircle</option>
-              <option value="shape-circle">Circle</option>
-              <option value="shape-arch">Arch</option>
-              <option value="shape-pill">Oval</option>
-              <option value="shape-leaf">Leaf</option>
-              <option value="shape-shield">Shield</option>
-              <option value="shape-hex">Hexagon</option>
-              <option value="shape-square">Square</option>
-            </select>
+      <div id="edit-panels">
+        <div class="tab-panel active" id="epanel-brand">
+          <div class="grid-2">
+            <div><label>Card ID (locks Firestore doc)</label><input id="inp-card-id" /></div>
+            <div><label>Admin PIN</label><input id="inp-pin" /></div>
           </div>
-          <div>
-            <label>Doctor Photo</label><input type="file" id="file-photo" accept="image/*" />
-            <label>Doctor Photo Shape</label>
-            <select id="inp-photo-shape">
-              <option value="shape-squircle">Squircle</option>
-              <option value="shape-circle">Circle</option>
-              <option value="shape-arch">Arch</option>
-              <option value="shape-pill">Oval</option>
-              <option value="shape-leaf">Leaf</option>
-              <option value="shape-shield">Shield</option>
-              <option value="shape-hex">Hexagon</option>
-              <option value="shape-square">Square</option>
-            </select>
+          <label>Doctor / Brand Name</label><input id="inp-name" />
+          <label>Role / Designation</label><input id="inp-role" />
+          <label>Practicing Since / Badge</label><input id="inp-since" />
+          <div class="grid-2">
+            <div><label>Phone / WhatsApp</label><input id="inp-phone" /></div>
+            <div><label>Email</label><input id="inp-email" /></div>
           </div>
+          <label>Footer Tagline</label><input id="inp-footer" />
+          <div class="grid-2">
+            <div><label>Stat 1 (Value | Label)</label><input id="inp-stat1" placeholder="31+ | Years Exp." /></div>
+            <div><label>Stat 2 (Value | Label)</label><input id="inp-stat2" placeholder="1995 | Established" /></div>
+          </div>
+          <label>Stat 3 (Value | Label)</label><input id="inp-stat3" placeholder="2908 | Regn. No." />
         </div>
-        <label>Rich Preview / WhatsApp Share Image (auto-compressed)</label>
-        <input type="file" id="file-og" accept="image/*" />
-        <label>Add Gallery Photos (multi-select)</label>
-        <input type="file" id="file-gallery" accept="image/*" multiple />
-        <div id="edit-gallery-list" class="grid-2" style="margin-top:8px;"></div>
-        <label>Add Certificates &amp; Awards (multi-select)</label>
-        <input type="file" id="file-certs" accept="image/*" multiple />
-        <div id="edit-certs-list" class="grid-2" style="margin-top:8px;"></div>
-      </div>
 
-      <!-- N Locations -->
-      <div class="tab-panel" id="epanel-locations">
-        <button class="btn btn-primary" id="btn-add-location" type="button" style="width:100%;">+ Add New Clinic / Location</button>
-        <div id="edit-locations-list"></div>
-      </div>
-
-      <!-- Content -->
-      <div class="tab-panel" id="epanel-content">
-        <label>About &amp; Philosophy</label>
-        <textarea id="inp-about" rows="3"></textarea>
-        <label>Treatments (comma-separated — add as many as you want)</label>
-        <textarea id="inp-treatments" rows="2"></textarea>
-        <label>Patient Testimonial</label>
-        <textarea id="inp-testimonial" rows="2"></textarea>
-        <div class="grid-2">
-          <div><label>Google Review URL</label><input id="inp-review-url" /></div>
-          <div><label>UPI ID</label><input id="inp-upi" /></div>
+        <div class="tab-panel" id="epanel-themes">
+          <div class="cta-row">
+            <button class="btn btn-primary" id="btn-random-theme" type="button">Generate Random Theme</button>
+            <button class="btn" id="btn-save-custom-theme" type="button">Save Current as My Theme</button>
+          </div>
+          <label>20 Built-In Designer Themes</label>
+          <div class="theme-grid" id="builtin-themes"></div>
+          <label style="margin-top:14px;">Your Saved Custom Themes (Unlimited)</label>
+          <div class="theme-grid" id="custom-themes"></div>
         </div>
-        <label>Add Social / Website Link (unlimited)</label>
-        <div class="cta-row">
-          <input id="new-link-label" placeholder="Label (e.g. Website / Instagram)" />
-          <input id="new-link-url" placeholder="https://..." />
-          <button class="btn" id="btn-add-link" type="button">+ Add</button>
+
+        <div class="tab-panel" id="epanel-fonts">
+          <div class="grid-2">
+            <div><label>Background Color</label><input type="color" id="inp-bg" /></div>
+            <div><label>Card Panel Color</label><input type="color" id="inp-panel" /></div>
+            <div><label>Heading Text Color</label><input type="color" id="inp-hcolor" /></div>
+            <div><label>Section Label Color</label><input type="color" id="inp-lcolor" /></div>
+            <div><label>Body Text Color</label><input type="color" id="inp-text" /></div>
+            <div><label>Muted / Subtitle Color</label><input type="color" id="inp-muted" /></div>
+            <div><label>Accent / Button Color</label><input type="color" id="inp-accent" /></div>
+            <div><label>Card Corner Radius (px)</label><input type="range" id="inp-radius" min="8" max="36" value="22" /></div>
+          </div>
+          <label>Heading Font</label>
+          <select id="inp-hfont">
+            <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+            <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+            <option value="'Merriweather', Georgia, serif">Merriweather</option>
+            <option value="'Lora', Georgia, serif">Lora</option>
+            <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+            <option value="'Poppins', sans-serif">Poppins</option>
+            <option value="'Roboto', sans-serif">Roboto</option>
+          </select>
+          <label>Body &amp; Multi-Language Font</label>
+          <select id="inp-bfont">
+            <option value="'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif">English + Tamil</option>
+            <option value="'Poppins', 'Noto Sans Tamil', sans-serif">Poppins + Tamil</option>
+            <option value="'Noto Sans Tamil', sans-serif">Tamil</option>
+            <option value="'Noto Sans Devanagari', sans-serif">Hindi</option>
+            <option value="'Noto Sans Telugu', sans-serif">Telugu</option>
+            <option value="'Noto Sans Malayalam', sans-serif">Malayalam</option>
+            <option value="'Roboto', sans-serif">Roboto</option>
+          </select>
+          <label>Global Text Size (<span id="font-scale-val">100%</span>)</label>
+          <input type="range" id="inp-fscale" min="0.85" max="1.25" step="0.05" value="1" />
         </div>
-        <div id="edit-links-list"></div>
-      </div>
 
-      <!-- N Custom Sections -->
-      <div class="tab-panel" id="epanel-custom">
-        <button class="btn btn-primary" id="btn-add-custom" type="button" style="width:100%;">+ Add Custom Section (Heading + Text + Hyperlink)</button>
-        <div id="edit-custom-list"></div>
-      </div>
+        <div class="tab-panel" id="epanel-media">
+          <div class="grid-2">
+            <div>
+              <label>Clinic Logo</label><input type="file" id="file-logo" accept="image/*" />
+              <label>Logo Shape</label>
+              <select id="inp-logo-shape">
+                <option value="shape-squircle">Squircle</option>
+                <option value="shape-circle">Circle</option>
+                <option value="shape-arch">Arch</option>
+                <option value="shape-pill">Oval</option>
+                <option value="shape-leaf">Leaf</option>
+                <option value="shape-shield">Shield</option>
+                <option value="shape-hex">Hexagon</option>
+                <option value="shape-square">Square</option>
+              </select>
+            </div>
+            <div>
+              <label>Doctor Photo</label><input type="file" id="file-photo" accept="image/*" />
+              <label>Doctor Photo Shape</label>
+              <select id="inp-photo-shape">
+                <option value="shape-squircle">Squircle</option>
+                <option value="shape-circle">Circle</option>
+                <option value="shape-arch">Arch</option>
+                <option value="shape-pill">Oval</option>
+                <option value="shape-leaf">Leaf</option>
+                <option value="shape-shield">Shield</option>
+                <option value="shape-hex">Hexagon</option>
+                <option value="shape-square">Square</option>
+              </select>
+            </div>
+          </div>
+          <label>Rich Preview / WhatsApp Share Image</label>
+          <input type="file" id="file-og" accept="image/*" />
+          <label>Add Gallery Photos</label>
+          <input type="file" id="file-gallery" accept="image/*" multiple />
+          <div id="edit-gallery-list" class="grid-2" style="margin-top:8px;"></div>
+          <label>Add Certificates &amp; Awards</label>
+          <input type="file" id="file-certs" accept="image/*" multiple />
+          <div id="edit-certs-list" class="grid-2" style="margin-top:8px;"></div>
+        </div>
 
-      <!-- Export / Import JSON Backup -->
-      <div class="tab-panel" id="epanel-backup">
-        <p class="empty">Download your full card settings (themes, texts, links, locations, images) as a JSON file, or restore anytime.</p>
-        <div class="cta-row">
-          <button class="btn btn-primary" id="btn-export-json" type="button">Download JSON Backup</button>
-          <label class="btn" style="margin:0;text-align:center;">
-            Import JSON Backup
-            <input type="file" id="file-import-json" accept="application/json" style="display:none;" />
-          </label>
+        <div class="tab-panel" id="epanel-locations">
+          <div class="cta-row">
+            <button class="btn btn-primary" id="btn-add-location" type="button">+ Add Clinic / Residence Location</button>
+            <button class="btn" id="btn-reset-locations" type="button">Reset Default Locations</button>
+          </div>
+          <div id="edit-locations-list"></div>
+        </div>
+
+        <div class="tab-panel" id="epanel-content">
+          <label>About &amp; Philosophy</label>
+          <textarea id="inp-about" rows="3"></textarea>
+          <label>Treatments (comma-separated)</label>
+          <textarea id="inp-treatments" rows="2"></textarea>
+          <label>Patient Testimonial</label>
+          <textarea id="inp-testimonial" rows="2"></textarea>
+          <div class="grid-2">
+            <div><label>Google Review URL</label><input id="inp-review-url" /></div>
+            <div><label>UPI ID</label><input id="inp-upi" /></div>
+          </div>
+          <label>Add Social / Website Link</label>
+          <div class="cta-row">
+            <input id="new-link-label" placeholder="Label" />
+            <input id="new-link-url" placeholder="https://..." />
+            <button class="btn" id="btn-add-link" type="button">+ Add</button>
+          </div>
+          <div id="edit-links-list"></div>
+        </div>
+
+        <div class="tab-panel" id="epanel-custom">
+          <button class="btn btn-primary" id="btn-add-custom" type="button" style="width:100%;">+ Add Custom Section</button>
+          <div id="edit-custom-list"></div>
+        </div>
+
+        <div class="tab-panel" id="epanel-backup">
+          <div class="cta-row">
+            <button class="btn btn-primary" id="btn-export-json" type="button">Download JSON Backup</button>
+            <label class="btn" style="margin:0;text-align:center;">
+              Import JSON Backup
+              <input type="file" id="file-import-json" accept="application/json" style="display:none;" />
+            </label>
+          </div>
         </div>
       </div>
 
@@ -450,7 +439,7 @@
         <button class="btn btn-primary" id="btn-save" type="button">Save &amp; Sync to Cloud</button>
         <button class="btn" id="btn-retry-sync" type="button">Retry Cloud Sync</button>
       </div>
-      <div class="status-box" id="editor-status">Ready. All changes auto-save to a local draft on this device.</div>
+      <div class="status-box" id="editor-status">Ready. All changes auto-save locally.</div>
     </div>
   </div>
 
@@ -510,6 +499,11 @@
     let unsubscribe = null;
     let dirtyLocal = false;
 
+    const defaultLocations = () => ([
+      { name: "Dr. S. K. Sreekanth Dental Clinic", addr: "123/94, Santhome High Road, R.A. Puram, Chennai 600028 • Mon–Sat", mapUrl: "https://maps.google.com/?q=123/94,+Santhome+High+Road,+Chennai+600028" },
+      { name: "Residence (Coronet Star Apartments)", addr: "Robertson Lane, Mandaveli, Chennai", mapUrl: "https://maps.google.com/?q=Robertson+Lane,+Mandaveli,+Chennai" }
+    ]);
+
     const defaultState = () => ({
       pin: "2908",
       name: "Dr. S. K. Sreekanth, BDS",
@@ -517,11 +511,11 @@
       sinceText: "Practicing Since 1995",
       phone: "9381993739",
       email: "drsreek@gmail.com",
-      footerTagline: "Multidisciplinary & Cosmetic Dentistry • Chennai",
+      footerTagline: "Excellence in Multidisciplinary & Cosmetic Dentistry • Chennai",
       stats: ["31+ | Years Exp.", "1995 | Established", "2908 | Regn. No."],
-      logoUrl: "/icon.png?v=3",
+      logoUrl: "/icon.png?v=4",
       logoShape: "shape-squircle",
-      photoUrl: "/icon.png?v=3",
+      photoUrl: "/icon.png?v=4",
       photoShape: "shape-squircle",
       ogImageData: "",
       bg: "#071912",
@@ -538,24 +532,18 @@
       customThemes: [],
       about: "Precision-driven multidisciplinary and cosmetic dentistry in Raja Annamalaipuram, Chennai.",
       treatments: ["Cosmetic Dentistry", "Dental Implants", "Root Canal Therapy", "Smile Designing", "Aligners"],
-      locations: [
-        { name: "Dr. S. K. Sreekanth Dental Clinic", addr: "123/94, Santhome High Road, R.A. Puram, Chennai 600028 • Mon–Sat", mapUrl: "https://maps.google.com/?q=123/94,+Santhome+High+Road,+Chennai+600028" },
-        { name: "Residence / Second Location", addr: "Mandaveli, Chennai", mapUrl: "https://maps.google.com/?q=Mandaveli,+Chennai" }
-      ],
+      locations: defaultLocations(),
       gallery: [],
       certificates: [],
       testimonial: "Gentle, thorough, and transparent care.",
       reviewUrl: "https://g.page/r/review",
       upiId: "drsreek@okicici",
-      links: [
-        { label: "Clinic Website", url: "https://drsreekanthk.page.tl" }
-      ],
+      links: [{ label: "Clinic Website", url: "https://drsreekanthk.page.tl" }],
       customSections: [],
       version: Date.now()
     });
 
     let state = defaultState();
-
     const draftKey = (id) => `sks_card_draft_${id}`;
     const loadDraft = (id) => { try { return JSON.parse(localStorage.getItem(draftKey(id)) || "null"); } catch { return null; } };
     const saveDraft = (id, data) => { try { localStorage.setItem(draftKey(id), JSON.stringify(data)); } catch {} };
@@ -611,17 +599,17 @@
       document.getElementById("card-id-label").textContent = `Card ID: ${activeCardId}`;
       const logo = document.getElementById("view-logo");
       logo.className = `logo-img ${state.logoShape || "shape-squircle"}`;
-      logo.src = state.logoUrl || "/icon.png?v=3";
+      logo.src = state.logoUrl || "/icon.png?v=4";
       const photo = document.getElementById("view-photo");
       photo.className = `avatar ${state.photoShape || "shape-squircle"}`;
-      photo.src = state.photoUrl || "/icon.png?v=3";
+      photo.src = state.photoUrl || "/icon.png?v=4";
 
       document.getElementById("view-name").textContent = state.name || "";
       document.getElementById("view-role").textContent = state.role || "";
       document.getElementById("view-since").textContent = state.sinceText || "";
       document.getElementById("view-about").textContent = state.about || "";
       document.getElementById("view-footer").textContent = state.footerTagline || "";
-      document.getElementById("view-og").src = state.ogImageData || state.photoUrl || "/icon.png?v=3";
+      document.getElementById("view-og").src = state.ogImageData || state.photoUrl || "/icon.png?v=4";
 
       const statsEl = document.getElementById("view-stats");
       statsEl.innerHTML = "";
@@ -696,11 +684,8 @@
       bEl.innerHTML = "";
       BUILTIN_THEMES.forEach((t) => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = "theme-chip";
-        b.style.background = t.bg;
-        b.style.color = t.text;
-        b.style.borderColor = t.accent;
+        b.type = "button"; b.className = "theme-chip";
+        b.style.background = t.bg; b.style.color = t.text; b.style.borderColor = t.accent;
         b.textContent = t.name;
         b.addEventListener("click", () => { state = { ...state, ...t }; hydrateEditor(); render(); });
         bEl.appendChild(b);
@@ -710,9 +695,7 @@
       (state.customThemes || []).forEach((t, idx) => {
         const wrap = document.createElement("div");
         wrap.className = "theme-chip";
-        wrap.style.background = t.bg;
-        wrap.style.color = t.text;
-        wrap.style.borderColor = t.accent;
+        wrap.style.background = t.bg; wrap.style.color = t.text; wrap.style.borderColor = t.accent;
         wrap.innerHTML = `<div>${t.name}</div><div style="margin-top:4px;display:flex;gap:4px;"><button class="btn btn-sm" type="button">Apply</button><button class="btn btn-sm btn-danger" type="button">X</button></div>`;
         const [applyBtn, delBtn] = wrap.querySelectorAll("button");
         applyBtn.addEventListener("click", () => { state = { ...state, ...t }; hydrateEditor(); render(); });
@@ -722,7 +705,6 @@
     };
 
     const renderEditorLists = () => {
-      // Gallery thumbs with delete
       const gEl = document.getElementById("edit-gallery-list");
       gEl.innerHTML = "";
       (state.gallery || []).forEach((src, i) => {
@@ -732,7 +714,6 @@
         w.querySelector("button").addEventListener("click", () => { state.gallery.splice(i, 1); saveDraft(activeCardId, state); renderEditorLists(); render(); });
         gEl.appendChild(w);
       });
-      // Cert thumbs with delete
       const cEl = document.getElementById("edit-certs-list");
       cEl.innerHTML = "";
       (state.certificates || []).forEach((src, i) => {
@@ -742,7 +723,6 @@
         w.querySelector("button").addEventListener("click", () => { state.certificates.splice(i, 1); saveDraft(activeCardId, state); renderEditorLists(); render(); });
         cEl.appendChild(w);
       });
-      // N Locations
       const lEl = document.getElementById("edit-locations-list");
       lEl.innerHTML = "";
       (state.locations || []).forEach((loc, i) => {
@@ -756,7 +736,6 @@
         row.querySelector("button").addEventListener("click", () => { state.locations.splice(i, 1); dirtyLocal = true; renderEditorLists(); render(); });
         lEl.appendChild(row);
       });
-      // N Links
       const lkEl = document.getElementById("edit-links-list");
       lkEl.innerHTML = "";
       (state.links || []).forEach((lk, i) => {
@@ -766,7 +745,6 @@
         row.querySelector("button").addEventListener("click", () => { state.links.splice(i, 1); dirtyLocal = true; renderEditorLists(); render(); });
         lkEl.appendChild(row);
       });
-      // N Custom Sections
       const csEl = document.getElementById("edit-custom-list");
       csEl.innerHTML = "";
       (state.customSections || []).forEach((cs, i) => {
@@ -870,7 +848,7 @@
       const bytes = new Blob([JSON.stringify(state)]).size;
       const kb = (bytes / 1024).toFixed(1);
       if (bytes > 950000) {
-        setStatus(`Draft saved locally (${kb} KB), but cloud sync blocked (>950 KB limit). Remove a photo or export JSON backup.`);
+        setStatus(`Draft saved locally (${kb} KB), but cloud sync blocked (>950 KB limit).`);
         return;
       }
       try {
@@ -880,7 +858,7 @@
         render();
         setStatus(`Cloud synced to cards/${activeCardId} (${kb} KB).\nShare URL: ${location.origin}/?card=${encodeURIComponent(activeCardId)}&v=${state.version}`);
       } catch (err) {
-        setStatus(`Draft saved locally (${kb} KB) — Cloud sync error: ${err.code || err.message}\nYour edits are safe locally; check Firestore rules and tap Retry Cloud Sync.`);
+        setStatus(`Draft saved locally (${kb} KB) — Cloud sync error: ${err.code || err.message}`);
       }
     };
 
@@ -903,18 +881,14 @@
       });
     };
 
-    // Live-bind color/font sliders
     ["inp-bg","inp-panel","inp-hcolor","inp-lcolor","inp-text","inp-muted","inp-accent","inp-radius","inp-hfont","inp-bfont","inp-fscale","inp-logo-shape","inp-photo-shape"].forEach((id) => {
       document.getElementById(id).addEventListener("input", () => {
         collectEditorToState();
         document.getElementById("font-scale-val").textContent = `${Math.round((state.fontScale || 1) * 100)}%`;
-        dirtyLocal = true;
-        saveDraft(activeCardId, state);
-        render();
+        dirtyLocal = true; saveDraft(activeCardId, state); render();
       });
     });
 
-    // Random & Custom Themes
     document.getElementById("btn-random-theme").addEventListener("click", () => {
       const h = Math.floor(Math.random() * 360);
       const dark = Math.random() > 0.35;
@@ -928,43 +902,36 @@
         hcolor: dark ? "#ffffff" : "#0f172a",
         lcolor: `hsl(${(h + 25) % 360}, 78%, ${dark ? 62 : 38}%)`
       };
-      dirtyLocal = true;
-      hydrateEditor();
-      render();
-      setStatus("Generated a fresh theme! Tap 'Save Current as My Theme' to keep it.");
+      dirtyLocal = true; hydrateEditor(); render();
     });
 
     document.getElementById("btn-save-custom-theme").addEventListener("click", () => {
-      const name = prompt("Name this theme (e.g. Clinic Orange, Night Emerald):");
+      const name = prompt("Name this theme:");
       if (!name) return;
       collectEditorToState();
       state.customThemes = state.customThemes || [];
-      state.customThemes.push({
-        name: name.trim(),
-        bg: state.bg, panel: state.panel, text: state.text, muted: state.muted,
-        accent: state.accent, hcolor: state.hcolor, lcolor: state.lcolor
-      });
-      dirtyLocal = true;
-      saveDraft(activeCardId, state);
-      renderThemePickers();
-      setStatus(`Saved custom theme "${name.trim()}".`);
+      state.customThemes.push({ name: name.trim(), bg: state.bg, panel: state.panel, text: state.text, muted: state.muted, accent: state.accent, hcolor: state.hcolor, lcolor: state.lcolor });
+      dirtyLocal = true; saveDraft(activeCardId, state); renderThemePickers();
     });
 
-    // Dynamic Add buttons
     document.getElementById("btn-add-location").addEventListener("click", () => {
       state.locations = state.locations || [];
       state.locations.push({ name: "New Location", addr: "", mapUrl: "" });
-      dirtyLocal = true;
-      renderEditorLists();
-      render();
+      dirtyLocal = true; renderEditorLists(); render();
     });
+
+    document.getElementById("btn-reset-locations").addEventListener("click", () => {
+      state.locations = defaultLocations();
+      dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
+      setStatus("Reset locations to Clinic & Residence defaults.");
+    });
+
     document.getElementById("btn-add-custom").addEventListener("click", () => {
       state.customSections = state.customSections || [];
       state.customSections.push({ title: "New Section", body: "", linkText: "Open Link", url: "" });
-      dirtyLocal = true;
-      renderEditorLists();
-      render();
+      dirtyLocal = true; renderEditorLists(); render();
     });
+
     document.getElementById("btn-add-link").addEventListener("click", () => {
       const label = document.getElementById("new-link-label").value.trim();
       const url = document.getElementById("new-link-url").value.trim();
@@ -973,72 +940,58 @@
       state.links.push({ label: label || "Link", url });
       document.getElementById("new-link-label").value = "";
       document.getElementById("new-link-url").value = "";
-      dirtyLocal = true;
-      renderEditorLists();
-      render();
+      dirtyLocal = true; renderEditorLists(); render();
     });
 
-    // Export / Import JSON
     document.getElementById("btn-export-json").addEventListener("click", () => {
       collectEditorToState();
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
       a.download = `${activeCardId}-backup.json`;
       a.click();
     });
+
     document.getElementById("file-import-json").addEventListener("change", async (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
+      const f = e.target.files?.[0]; if (!f) return;
       try {
-        const parsed = JSON.parse(await f.text());
-        state = { ...defaultState(), ...parsed };
-        dirtyLocal = true;
-        saveDraft(activeCardId, state);
-        hydrateEditor();
-        render();
-        setStatus("JSON backup imported! Tap Save & Sync to Cloud.");
-      } catch (err) {
-        setStatus(`Invalid JSON file: ${err.message}`);
-      }
+        state = { ...defaultState(), ...JSON.parse(await f.text()) };
+        dirtyLocal = true; saveDraft(activeCardId, state); hydrateEditor(); render();
+        setStatus("JSON backup imported.");
+      } catch (err) { setStatus(`Invalid JSON: ${err.message}`); }
     });
 
-    // File uploads
     document.getElementById("file-logo").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       state.logoUrl = await compressImage(f, 512, 0.78);
-      dirtyLocal = true; saveDraft(activeCardId, state); render(); setStatus("Logo updated in draft.");
+      dirtyLocal = true; saveDraft(activeCardId, state); render();
     });
     document.getElementById("file-photo").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       state.photoUrl = await compressImage(f, 760, 0.72);
-      dirtyLocal = true; saveDraft(activeCardId, state); render(); setStatus("Photo updated in draft.");
+      dirtyLocal = true; saveDraft(activeCardId, state); render();
     });
     document.getElementById("file-og").addEventListener("change", async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       state.ogImageData = await compressImage(f, 1200, 0.72);
-      dirtyLocal = true; saveDraft(activeCardId, state); render(); setStatus("Rich preview image updated in draft.");
+      dirtyLocal = true; saveDraft(activeCardId, state); render();
     });
     document.getElementById("file-gallery").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       state.gallery = state.gallery || [];
       for (const f of files) state.gallery.push(await compressImage(f, 840, 0.65));
       dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
-      setStatus(`Added ${files.length} gallery photo(s).`);
     });
     document.getElementById("file-certs").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       state.certificates = state.certificates || [];
       for (const f of files) state.certificates.push(await compressImage(f, 840, 0.65));
       dirtyLocal = true; saveDraft(activeCardId, state); renderEditorLists(); render();
-      setStatus(`Added ${files.length} certificate(s).`);
     });
 
-    // Tabs wiring
     document.querySelectorAll("#card-tabs .tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#card-tabs .tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".card > .tab-panel").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll("#card-panels > .tab-panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
       });
@@ -1046,42 +999,35 @@
     document.querySelectorAll("#edit-tabs .tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#edit-tabs .tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll("#editor-drawer .tab-panel").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll("#edit-panels > .tab-panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(`epanel-${btn.dataset.etab}`).classList.add("active");
       });
     });
 
-    // Admin FAB & PIN
-    if (isAdmin) {
-      const fab = document.getElementById("edit-fab");
-      fab.style.display = "block";
-      fab.addEventListener("click", async () => {
-        if (!unlocked) {
-          const pin = prompt("Enter Admin PIN:");
-          if (pin !== (state.pin || "2908")) { alert("Incorrect PIN."); return; }
-          unlocked = true;
-        }
-        try {
-          const snap = await getDoc(doc(db, "cards", activeCardId));
-          if (snap.exists() && !dirtyLocal) { state = { ...defaultState(), ...snap.data() }; saveDraft(activeCardId, state); }
-        } catch {}
-        hydrateEditor();
-        render();
-        document.getElementById("editor-drawer").classList.add("open");
-      });
-    }
+    const fab = document.getElementById("edit-fab");
+    if (!isAdmin) fab.classList.add("visitor-subtle");
+    fab.addEventListener("click", async () => {
+      if (!unlocked) {
+        const pin = prompt("Enter Admin PIN:");
+        if (pin !== (state.pin || "2908")) { alert("Incorrect PIN."); return; }
+        unlocked = true;
+      }
+      try {
+        const snap = await getDoc(doc(db, "cards", activeCardId));
+        if (snap.exists() && !dirtyLocal) { state = { ...defaultState(), ...snap.data() }; saveDraft(activeCardId, state); }
+      } catch {}
+      hydrateEditor(); render();
+      document.getElementById("editor-drawer").classList.add("open");
+    });
 
     document.getElementById("close-editor").addEventListener("click", () => {
-      collectEditorToState();
-      saveDraft(activeCardId, state);
-      render();
+      collectEditorToState(); saveDraft(activeCardId, state); render();
       document.getElementById("editor-drawer").classList.remove("open");
     });
     document.getElementById("btn-save").addEventListener("click", saveToCloud);
     document.getElementById("btn-retry-sync").addEventListener("click", saveToCloud);
 
-    // Modals: Maps, QR, Share, UPI, VCF
     const openModal = (title, html) => {
       document.getElementById("modal-title").textContent = title;
       document.getElementById("modal-body").innerHTML = html;
